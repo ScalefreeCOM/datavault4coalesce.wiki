@@ -1,6 +1,6 @@
 Welcome to datavault4coalesce
 <h1 align=center>Welcome to datavault4coalesce</h1>
-<img src="https://user-images.githubusercontent.com/81677440/195860893-435b5faa-71f1-4e01-969d-3593a808daa8.png" width=100% align=center>
+<img src="" width=100% align=center>
 
 ***
 

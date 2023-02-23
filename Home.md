@@ -27,12 +27,6 @@ To use the macros efficiently, there are a few prerequisites you need to provide
 ### Resources:
 - Learn more about coalesce [in the docs](https://docs.coalesce.io/docs)
 - Check out the [Scalefree-Blog](https://www.scalefree.com/blog/)
-   - [Data-Vault 2.0 with dbt #1](https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-1/)
-   - [Data-Vault 2.0 with dbt #2](https://www.scalefree.com/scalefree-newsletter/data-vault-2-0-with-dbt-part-2/)
-   - [Using Multi-Active-Satellites #1](https://www.scalefree.com/scalefree-newsletter/using-multi-active-satellites-the-correct-way-1-2/)
-   - [Using Multi-Active-Satellites #2](https://www.scalefree.com/scalefree-newsletter/using-multi-active-satellites-the-correct-way-2-2/)
-   - [Non-Historized Links](https://www.scalefree.com/modeling/the-value-of-non-historized-links/)
-   - [Bridge Tables](https://www.scalefree.com/scalefree-newsletter/bridge-tables-101/)
    - [PIT Tables](https://www.scalefree.com/scalefree-newsletter/point-in-time-tables-insurance/)
    - [Hash Keys in Data-Vault](https://www.scalefree.com/architecture/hash-keys-in-the-data-vault/)
 

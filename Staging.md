@@ -1,40 +1,40 @@
 The "Datavault4Coalesce: Stage" node creates the staging layer for the Data Vault model. This layer is mainly for hashing, and additionally gives the option to create derived columns, conduct prejoins, ghostrecords and add NULL values for missing columns. In addition it creates the columns ldts and rsrc for the Load Date Timestamp and Record Source. Always create one stage per source table that you want to add to the Data Vault model. The staging layer is not to harmonize data. That will be done in the later layers.
 
+## User Configuration
 
 <table style="border="1" cellpadding="5px">
 <tr>
-<th>Parameter</th>
-<th>Data Type</th>
+<th>Config Name</th>
+<th>Config Type</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>Ghost Records</td>
+<td>Toggle</td>
+<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a toggle button 'Generate Ghost Records'. If this is enabled (default = true) the Ghost Records will be created whith the node.
+</td>
+</tr>
+
+</table>
+
+## System Columns
+
+<table style="border="1" cellpadding="5px">
+<tr>
+<th>Sys Column Name</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
 <td>ldts</td>
-<td>timestamp</td>
-<td>Name of the column inside the source data, that holds information about the Load Date Timestamp. This column is system genereted, but doesn't contain the value yet, as you have to define it by yourself. Can also be a SQL expression. Has to be set manually in the 'Transform' field. Only in case that nothing is available, functions like GETDATE() should be used.
+<td>"PLEASE FILL OUT"</td>
+<td>This column doesn't contain the value yet, as you have to define it by yourself. Best would be a column already available within the source data that has a technical arrival timestamp. Only in case that nothing is available, functions like GETDATE() should be used.
 </td>
 </tr>
 <tr>
 <td>rsrc</td>
-<td>string</td>
-<td>Name of the column inside the source data, that holds information about the Record Source. This column is system genereted, but doesn't contain the value yet, as you have to define it by yourself. Can also be a SQL expression or a static string. Has to be set manually in the 'Transform' field. If available, replace with existing column from source.
-</td>
-</tr>
-<tr>
-<td>Hashed Columns</td>
-<td>string</td>
-<td> Right click on the column name that has to be hashed. Select 'Generate Hash Column'. The new hash column is prenamed as 'GH'. Rename it using your naming convention. Defines the names and input for all hashkeys and hashdiffs to create. For Hashdiffs and Link Hashkeys select multiple columns using ctrl + left click, then right click and select 'Generate Hash Column'.
-</td>
-</tr>
-<tr>
-<td>Ghost Records</td>
-<td>-</td>
-<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a toggle button 'Generate Ghost Records'. If this is enabled (default = true) the Ghost Records will be created whith the node.
-</td>
-</tr>
-<tr>
-<td>Derived Columns</td>
-<td>-</td>
-<td>Defines values and datatypes for derived ('added' or 'calculated') columns. The values of this columns are defined in the 'Transform', the datatype in the 'Data Type' field.
+<td>{{ record_source() }}</td>
+<td>Inserts the location of the underlying source data to be used as a record source column. Should be replaced with more detailed information if available, for example the storage location within a data lake. 
 </td>
 </tr>
 

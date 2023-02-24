@@ -1,5 +1,7 @@
 The "Datavault4Coalesce: Stage" node creates the staging layer for the Data Vault model. This layer is mainly for hashing, and additionally gives the option to create derived columns, conduct prejoins, ghostrecords and add NULL values for missing columns. In addition it creates the columns ldts and rsrc for the Load Date Timestamp and Record Source. Always create one stage per source table that you want to add to the Data Vault model. The staging layer is not to harmonize data. That will be done in the later layers.
 
+***
+
 ## User Configuration
 
 <table style="border="1 cellpadding="5px">
@@ -17,9 +19,11 @@ The "Datavault4Coalesce: Stage" node creates the staging layer for the Data Vaul
 
 </table>
 
+***
+
 ## System Columns
 
-<table style="border="1" cellpadding="5px">
+<table style="border="1 cellpadding="5px">
 <tr>
 <th>Sys Column Name</th>
 <th>Default Value</th>

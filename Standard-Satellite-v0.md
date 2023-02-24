@@ -1,88 +1,62 @@
-This macro creates a standard satellite version 0, meaning that it should be materialized as an incremental table. It should beapplied 'on top' of the staging layer, and is either connected to a Hub or a Link. On top of each version 0 satellite, a version 1 satellite should be created, using the sat_v1 macro. This extends the v0 satellite by a virtually calculated load end date. Each satellite can only be loaded by one source model, since we typically recommend a satellite split by source system.
+This node creates the standard satellite version 0. It contains the descriptive data, splitted by privacy, security and rate of change or the in your company defined rules.
 
-Features:
-* Can handle multiple updates per batch, without loosing intermediate changes. Therefor initial loading is supported.
-* Using a dynamic high-water-mark to optimize loading performance of multiple loads
+***
 
-<table border = "1" cellpadding = "5">
+## User Configuration
+
+<table style="border="1 cellpadding="5px">
 <tr>
-<th>Config</th>
-<th>Data Type</th>
+<th>Config Name</th>
+<th>Config Type</th>
 <th>Explanation</th>
-</tr>
-<tr>
-<td>Hashkey</td>
-<td>string</td>
-<td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
-</td>
 </tr>
 <tr>
 <td>Hashkey Column</td>
 <td>columnSelector</td>
-<td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
-</td>
-</tr>
-<tr>
-<td>Hashdiff</td>
-<td>string</td>
-<td>Name of the hashdiff column of this satellite, that was created inside the staging area and is calculated out of the entire payload of this satellite. The stage must hold one hashdiff per satellite entity.
+<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashkey Column'. Select the hashkey of this satellite and bring it to the right side.
 </td>
 </tr>
 <tr>
 <td>Hashdiff Column</td>
 <td>columnSelector</td>
-<td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
-</td>
-</tr>
-<tr>
-<td>ldts</td>
-<td>string</td>
-<td>Name of the ldts column inside the source model. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
-</td>
-</tr>
-<tr>
-<td>rsrc</td>
-<td>string</td>
-<td>Name of the rsrc column inside the source model. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
+<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashdiff Column'. Select the hashdiff of this satellite and bring it to the right side.
 </td>
 </tr>
 </table>
 
+***
+
+## System Columns
+
+No Sys Columns are added inside a Satellite v0 Node.
+
+***
+
 <h1>Example 1</h1>
-
-    {{ config(materialized='incremental') }}
-
-    {%- set yaml_metadata -%}
-    parent_hashkey: 'hk_account_h'
-    src_hashdiff: 'hd_account_s'
-    src_payload:
-        - name
-        - address
-        - phone
-        - email    
-    source_model: 'stage_account'
-    {%- endset -%}    
-
-    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
-
-    {%- set parent_hashkey = metadata_dict['parent_hashkey'] -%}
-    {%- set src_hashdiff = metadata_dict['src_hashdiff'] -%}
-    {%- set source_model = metadata_dict['source_model'] -%}
-    {%- set src_payload = metadata_dict['src_payload'] -%}
-
-
-    {{ datavault4dbt.sat_v0(parent_hashkey=parent_hashkey,
-                            src_hashdiff=src_hashdiff,
-                            source_model=source_model,
-                            src_payload=src_payload) }}
-
 <h2>Description</h2>
-With this example, a regular standard Satellite in version 0 is created. Important is that the payload needs to contain the exact same attributes as the corresponding hashdiff column, which was created in the staging area.
 
-* <b>parent_hashkey:</b> 
-    * <i>hk_account_h:</i> The satellite would be attached to the hub account, which has the column 'hk_account_h' as a hashkey column.
-* <b>src_hashdiff:</b>
-    * <i>hd_account_s</i> Since we recommend naming the hashdiff column similar to the name of the satellite entity, just with a prefix, this would be the hashdiff column of the data satellite for account.
-* <b>src_payload:</b> This satellite would hold the columns 'name', 'address', 'phone' and 'email', coming out of the underlying staging area.
-* <b>source_models:</b>
-    * <i>stage_account</i>: This satellite is loaded out of the stage for account.
+In this example we got a standard satellite v0 with non privacy data. The source table is the 'STG_CUSTOMER_WIKI'.
+
+<b>Create the node:</b>
+
+<img width=75% alt="Sat v0 Graph" src="https://user-images.githubusercontent.com/110449204/221156920-006b3d49-5254-4c22-aba6-4f6b82a51f99.png">
+<br/><br/>
+
+* Select the 'STG_CUSTOMER_WIKI' and create the node 'SAT_v0_CUSTOMER_WIKI' with the node type 'Datavault4Coalesce: Satellite v0'
+* Rename the satellite using your naming conventions. In this case rename it to 'customer_wiki_n0_s'
+<br/><br/>
+
+<img width=75% alt="Sat v0 Columns" src="https://user-images.githubusercontent.com/110449204/221158529-c4dafa10-8734-4fd4-97f1-178b593e3691.png">
+<br/><br/>
+
+* Open the node and delete all unnecessary columns, so that you only keep the Hashkey, Hashdiff, LoadDate Timestamp and Record Source aswell as the right descriptive data for that satellite
+<br/><br/>
+
+<img width=75% alt="Sat v0 Column Selector" src="https://user-images.githubusercontent.com/110449204/221159035-1bfe0f6e-b500-436c-8144-b217042f1dfe.png">
+<br/><br/>
+
+* In the Config section on the right there is a tab called 'Data Vault'
+* Expand this and you get a column selector list 'Hashkey Column' and 'Hashdiff Column'
+  * Select the hashkey of this satellite and bring it to the right side in the 'Hashkey Column' section
+  * Select the hashdiff of this satellite and bring it to the right side in the 'Hashdiff Column' section
+<br/><br/>

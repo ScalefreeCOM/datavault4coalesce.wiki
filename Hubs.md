@@ -46,10 +46,15 @@ Features:
 </table>
 
 <h1>Example 1</h1>
-
-    
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/221119803-610727b7-a059-4177-9690-eda252346251.png">
+<img width=75% alt="HUB Customer Multi Source" src="https://user-images.githubusercontent.com/110449204/221120128-45b1b39d-c624-4146-91c0-c26d1f03bb77.png">
+<img width=75% alt="HUB Customer Order BK" src="https://user-images.githubusercontent.com/110449204/221120389-2d12236d-bd0b-4a24-a6c8-f87b7f7acf9d.png">
+<img width=75% alt="HUB Customer Order Join" src="https://user-images.githubusercontent.com/110449204/221122529-3836f5ab-9046-4317-8053-8b14aa04dd4f.png">
+<img width=75% alt="HUB Customer Graph Lineage" src="https://user-images.githubusercontent.com/110449204/221123092-2aa74a9e-4048-459a-b0de-08197f973ada.png">
 
 <h2>Description</h2>
+
+In this example we got a multi source Hub. The source tables are 'STG_CUSTOMER_WIKI' and 'STG_ORDERS'.
 
 * <b>Create the node:</b>
 

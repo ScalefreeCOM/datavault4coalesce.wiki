@@ -39,7 +39,7 @@ In this example we got a standard satellite v0 with non privacy data. The source
 
 <b>Create the node:</b>
 
-<img width=75% alt="Sat v0 Graph" src="https://user-images.githubusercontent.com/110449204/221156920-006b3d49-5254-4c22-aba6-4f6b82a51f99.png">
+<img width=75% alt="Sat v0 Node" src="https://user-images.githubusercontent.com/110449204/221156920-006b3d49-5254-4c22-aba6-4f6b82a51f99.png">
 <br/><br/>
 
 * Select the 'STG_CUSTOMER_WIKI' and create the node 'SAT_v0_CUSTOMER_WIKI' with the node type 'Datavault4Coalesce: Satellite v0'
@@ -59,4 +59,10 @@ In this example we got a standard satellite v0 with non privacy data. The source
 * Expand this and you get a column selector list 'Hashkey Column' and 'Hashdiff Column'
   * Select the hashkey of this satellite and bring it to the right side in the 'Hashkey Column' section
   * Select the hashdiff of this satellite and bring it to the right side in the 'Hashdiff Column' section
+<br/><br/>
+
+<img width=75% alt="Sat v0 Graph" src="https://user-images.githubusercontent.com/110449204/221164307-fc4a6b11-33a1-427e-9e46-3fe14ea6b984.png">
+<br/><br/>
+
+* Create and run the node
 <br/><br/>

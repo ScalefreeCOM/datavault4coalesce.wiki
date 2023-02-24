@@ -1,97 +1,73 @@
-This macro calculates a virtualized load end date on top of a version 0 satellite. This column is generated for usage in the PIT tables, and only virtualized to follow the insert-only approach. Usually one version 1 sat would be created for each version 0 sat. A version 1 satellite should be materialized as a view by default. 
+This node creates the standard satellite version 1. It contains the same data as the version 0 satellite, but adds the column 'ledts', which defines the end of the validation, as a new row is set to active. It also adds the 'is_active' column, which defines if a row describes the latest descriptive data. Although the columns 'ledts' and 'is_active' get updated, it is best practice, because the satellite v1 is a view and not materialized, following the insert only approach.
 
-Features: 
-* Calculating a virtualized load-end-date on top of a version 0 satellite
-* Enforces insert-only approach without loosing time ranges for business vault entities
+***
 
+## User Configuration
 
-<table border = "1" cellpadding = "5">
+<table style="border="1 cellpadding="5px">
 <tr>
-<th>Parameters</th>
-<th>Data Type</th>
+<th>Config Name</th>
+<th>Config Type</th>
 <th>Explanation</th>
 </tr>
 <tr>
-<td>sat_v0</td>
-<td>string</td>
-<td>Name of the underlying version 0 satellite. 
-</td>
-</tr>
-<tr>
-<td>hashkey</td>
-<td>string</td>
-<td>Name of the parent hashkey column inside the version 0 satellite. Would either be the hashkey of a hub or a link. Needs to be similar to the 'parent_hashkey' parameter inside the sat_v0 model.
-</td>
-</tr>
-<tr>
-<td>hashdiff</td>
-<td>string</td>
-<td>Name of the hashdiff column inside the underlying version 0 satellite. Needs to be similar to the 'src_hashdiff' pararmeter inside the sat_v0 model. 
-</td>
-</tr>
-<tr>
-<td>src_ldts</td>
-<td>string</td>
-<td> Name of the ldts column inside the source models. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
-</td>
-</tr>
-<tr>
-<td>src_rsrc</td>
-<td>string</td>
-<td>Name of the rsrc column inside the source models. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
-</td>
-</tr>
-<tr>
-<td>ledts_alias</td>
-<td>string</td>
-<td>Desired alias for the load end date column. Is optional, will use the global variable 'datavault4dbt.ledts_alias' if set here.
-</td>
-</tr>
-<tr>
-<td>add_is_current_flag</td>
-<td>boolean</td>
-<td>Optional parameter to add a new column to the v1 sat based on the load end date timestamp (ledts). Default is false. If set to true it will add this is_current flag to the v1 sat. For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times. If its not, then the record is not current therefore it will be set to false.
+<td>Hashkey Column</td>
+<td>columnSelector</td>
+<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashkey Column'. Select the hashkey of this satellite and bring it to the right side.
 </td>
 </tr>
 </table>
 
+***
+
+## System Columns
+
+<table style="border="1 cellpadding="5px">
+<tr>
+<th>Sys Column Name</th>
+<th>Default Value</th>
+<th>Explanation</th>
+</tr>
+<tr>
+<td>ledts</td>
+<td>COALESCE(LEAD("{{ get_value_by_column_attribute("is_ldts") }}" - INTERVAL '1 MICROSECOND') OVER (PARTITION BY "{{ get_value_by_column_attribute("is_hk") }}" ORDER BY "{{ get_value_by_column_attribute("is_ldts") }}"),{{ datavault4coalesce__string_to_timestamp(datavault4coalesce.config.timestamp_format, datavault4coalesce.config.end_of_all_times) }})</td>
+<td>The 'ledts' is the calculated load end date of a row. It is calculated when a new different row with is inserted, which contains different descriptive data to the same hashkey.
+</td>
+</tr>
+<tr>
+<td>is_current</td>
+<td>CASE WHEN LEAD("{{ get_value_by_column_attribute("is_ldts") }}" - INTERVAL '1 MICROSECOND') OVER (PARTITION BY "{{ get_value_by_column_attribute("is_hk") }}" ORDER BY "{{ get_value_by_column_attribute("is_ldts") }}") IS NULL THEN TRUE ELSE FALSE END</td>
+<td>The 'is_current' column indicates whether the current row is the latest one, containing the most actual data. It is calculated the same way as the 'ledts' column.
+</td>
+</tr>
+</table>
+
+***
+
 <h1>Example 1</h1>
-
-    {{ config(materialized='view') }}
-
-    {%- set yaml_metadata -%}
-    sat_v0: 'account_v0_s'
-    hashkey: 'hk_account_h'
-    hashdiff: 'hd_account_s'   
-    ledts_alias: 'loadenddate'
-    add_is_current_flag: true
-    {%- endset -%}    
-
-    {%- set metadata_dict = fromyaml(yaml_metadata) -%}
-
-    {%- set sat_v0 = metadata_dict['sat_v0'] -%}
-    {%- set hashkey = metadata_dict['hashkey'] -%}
-    {%- set hashdiff = metadata_dict['hashdiff'] -%}
-    {%- set ledts_alias = metadata_dict['ledts_alias'] -%}
-    {%- set add_is_current_flag = metadata_dict['add_is_current_flag'] -%}
-
-    {{ datavault4dbt.sat_v1(sat_v0=sat_v0,
-                            hashkey=hashkey,
-                            hashdiff=hashdiff,
-                            ledts_alias=ledts_alias,
-                            add_is_current_flag=add_is_current_flag) }}
- 
-
 <h2>Description</h2>
-With this example, a regular standard Satellite in version 1 is created. Due to the fact, that a version 1 Satellite always calculates the LoadEndDate, the two parameters ledts_alias and add_is_current_flag are set in in this macro. For detailed information on the attributes, look at the table above.
 
-* <b>sat_v0:</b>
-    * <i>account_v0_s:</i> This satellite would be the version 1 satellite of the underlying version 0 data satellite for account.
-* <b>hashkey:</b> 
-    * <i>hk_account_h:</i>  The satellite would be attached to the hub account, which has the column 'hk_account_h' as a hashkey column.
-* <b>hashdiff:</b>
-    * <i>hd_account_s:</i> Since we recommend naming the hashdiff column similar to the name of the satellite entity, just with a prefix, this would be the hashdiff column of the data satellite for account.
-* <b>ledts_alias:</b>
-    * <i>loadenddate:</i> The 'ledts' column will be called 'loadenddate'
-* <b>add_is_current_flag:</b>
-    * <i>true:</i> This will add a new column to the v1 sat based on the load end date timestamp (ledts). For each record this column will be set to true if the load end date time stamp is equal to the variable end of all times
+In this example we got a standard satellite v0 with non privacy data. The source table is the 'STG_CUSTOMER_WIKI'.
+
+<b>Create the node:</b>
+
+<img width=75% alt="Sat v1 Node" src="https://user-images.githubusercontent.com/110449204/221170114-a94e9eea-c76d-4db1-8821-fe266d057113.png">
+<br/><br/>
+
+* Select the 'customer_wiki_n0_s' and create the node 'SAT_v1_customer_wiki_n0_s' with the node type 'Datavault4Coalesce: Satellite v1'
+* Rename the satellite using your naming conventions. In this case rename it to 'customer_wiki_n1_s'
+<br/><br/>
+
+<img width=75% alt="Sat v1 Column Selector" src="https://user-images.githubusercontent.com/110449204/221170539-51dc23de-34e9-4c98-b043-dbafa8d2802c.png">
+<br/><br/>
+
+* In the Config section on the right there is a tab called 'Data Vault'
+* Expand this and you get a column selector list 'Hashkey Column'
+  * Select the hashkey of this satellite and bring it to the right side in the 'Hashkey Column' section
+<br/><br/>
+
+<img width=75% alt="Sat v0 Graph" src="https://user-images.githubusercontent.com/110449204/221164307-fc4a6b11-33a1-427e-9e46-3fe14ea6b984.png">
+<br/><br/>
+
+* Create the node
+<br/><br/>

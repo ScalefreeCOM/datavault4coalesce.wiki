@@ -6,42 +6,42 @@ Features:
 
 <table border = "1" cellpadding = "5">
 <tr>
-<th>Parameters</th>
+<th>Config</th>
 <th>Data Type</th>
 <th>Explanation</th>
 </tr>
 <tr>
-<td>parent_hashkey</td>
+<td>Hashkey</td>
 <td>string</td>
 <td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
 </td>
 </tr>
 <tr>
-<td>src_hashdiff</td>
+<td>Hashkey Column</td>
+<td>columnSelector</td>
+<td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
+</td>
+</tr>
+<tr>
+<td>Hashdiff</td>
 <td>string</td>
 <td>Name of the hashdiff column of this satellite, that was created inside the staging area and is calculated out of the entire payload of this satellite. The stage must hold one hashdiff per satellite entity.
 </td>
 </tr>
 <tr>
-<td>src_payload</td>
-<td>list of strings</td>
-<td>A list of all the descriptive attributes that should be included in this satellite. Needs to be the columns that are feeded into the hashdiff calculation of this satellite.
+<td>Hashdiff Column</td>
+<td>columnSelector</td>
+<td>Name of the hashkey column inside the stage of the object that this satellite is attached to.
 </td>
 </tr>
 <tr>
-<td>source_model</td>
-<td>string</td>
-<td>Name of the underlying staging model, must be available inside dbt as a model. 
-</td>
-</tr>
-<tr>
-<td>src_ldts</td>
+<td>ldts</td>
 <td>string</td>
 <td>Name of the ldts column inside the source model. Is optional, will use the global variable 'datavault4dbt.ldts_alias'. Needs to use the same column name as defined as alias inside the staging model.
 </td>
 </tr>
 <tr>
-<td>src_rsrc</td>
+<td>rsrc</td>
 <td>string</td>
 <td>Name of the rsrc column inside the source model. Is optional, will use the global variable 'datavault4dbt.rsrc_alias'. Needs to use the same column name as defined as alias inside the staging model.
 </td>

@@ -8,10 +8,10 @@ Features:
 
 ## User Configuration
 
-<table border = "1" cellpadding = "5">
+<table style="border="1 cellpadding="5px">
 <tr>
-<th>Sys Column Name</th>
-<th>Default Value</th>
+<th>Config Name</th>
+<th>Config Type</th>
 <th>Explanation</th>
 </tr>
 
@@ -22,7 +22,7 @@ Features:
 </tr>
 </table>
 
-## User Configuration
+## System Columns
 
 No Sys Columns are added inside a Hub Node.
 

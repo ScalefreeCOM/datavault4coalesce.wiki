@@ -2,7 +2,7 @@ The "Datavault4Coalesce: Stage" node creates the staging layer for the Data Vaul
 
 ## User Configuration
 
-<table style="border="1" cellpadding="5px">
+<table style="border="1 cellpadding="5px">
 <tr>
 <th>Config Name</th>
 <th>Config Type</th>

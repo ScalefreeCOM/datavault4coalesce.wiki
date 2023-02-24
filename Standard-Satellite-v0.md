@@ -4,12 +4,20 @@ This node creates the standard satellite version 0. It contains the descriptive 
 
 ## User Configuration
 
-<table style="border="1 cellpadding="5px">
-<tr>
-<th>Config Name</th>
-<th>Config Type</th>
-<th>Explanation</th>
-</tr>
+<table>
+  <colgroup>
+    <col span="1" style="width: 20%;">
+    <col span="1" style="width: 20%;">
+    <col span="1" style="width: 60%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Config Name</th>
+      <th>Config Type</th>
+      <th>Explanation</th>
+    </tr>
+  </thead>
+<tbody>
 <tr>
 <td>Hashkey Column</td>
 <td>columnSelector</td>
@@ -22,6 +30,7 @@ This node creates the standard satellite version 0. It contains the descriptive 
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashdiff Column'. Select the hashdiff of this satellite and bring it to the right side.
 </td>
 </tr>
+</tbody>
 </table>
 
 ***

@@ -4,30 +4,47 @@ This node creates the standard satellite version 1. It contains the same data as
 
 ## User Configuration
 
-<table style="border="1 cellpadding="5px">
-<tr>
-<th>Config Name</th>
-<th>Config Type</th>
-<th>Explanation</th>
-</tr>
+<table>
+  <colgroup>
+    <col span="1" style="width: 20%;">
+    <col span="1" style="width: 20%;">
+    <col span="1" style="width: 60%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Config Name</th>
+      <th>Config Type</th>
+      <th>Explanation</th>
+    </tr>
+  </thead>
+<tbody>
 <tr>
 <td>Hashkey Column</td>
 <td>columnSelector</td>
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashkey Column'. Select the hashkey of this satellite and bring it to the right side.
 </td>
 </tr>
+</tbody>
 </table>
 
 ***
 
 ## System Columns
 
-<table style="border="1 cellpadding="5px">
-<tr>
-<th>Sys Column Name</th>
-<th>Default Value</th>
-<th>Explanation</th>
-</tr>
+<table>
+  <colgroup>
+    <col span="1" style="width: 20%;">
+    <col span="1" style="width: 40%;">
+    <col span="1" style="width: 40%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Sys Column Name</th>
+      <th>Default Value</th>
+      <th>Explanation</th>
+    </tr>
+  </thead>
+<tbody>
 <tr>
 <td>ledts</td>
 <td>COALESCE(LEAD("{{ get_value_by_column_attribute("is_ldts") }}" - INTERVAL '1 MICROSECOND') OVER (PARTITION BY "{{ get_value_by_column_attribute("is_hk") }}" ORDER BY "{{ get_value_by_column_attribute("is_ldts") }}"),{{ datavault4coalesce__string_to_timestamp(datavault4coalesce.config.timestamp_format, datavault4coalesce.config.end_of_all_times) }})</td>
@@ -40,6 +57,7 @@ This node creates the standard satellite version 1. It contains the same data as
 <td>The 'is_current' column indicates whether the current row is the latest one, containing the most actual data. It is calculated the same way as the 'ledts' column.
 </td>
 </tr>
+</tbody>
 </table>
 
 ***

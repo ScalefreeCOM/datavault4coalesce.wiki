@@ -4,61 +4,66 @@ This node creates the standard satellite version 1. It contains the same data as
 
 ## User Configuration
 
-<table>
-  <colgroup>
-    <col span="1" style="width: 20%;">
-    <col span="1" style="width: 20%;">
-    <col span="1" style="width: 60%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th>Config Name</th>
-      <th>Config Type</th>
-      <th>Explanation</th>
-    </tr>
-  </thead>
-<tbody>
+<table style="border="1 cellpadding="5px">
+<tr>
+<th>Config Name</th>
+<th>Config Type</th>
+<th>Explanation</th>
+</tr>
 <tr>
 <td>Hashkey Column</td>
 <td>columnSelector</td>
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashkey Column'. Select the hashkey of this satellite and bring it to the right side.
 </td>
 </tr>
-</tbody>
 </table>
 
 ***
 
 ## System Columns
 
-<table>
-  <colgroup>
-    <col span="1" style="width: 20%;">
-    <col span="1" style="width: 40%;">
-    <col span="1" style="width: 40%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th>Sys Column Name</th>
-      <th>Default Value</th>
-      <th>Explanation</th>
-    </tr>
-  </thead>
-<tbody>
+<table style="border="1 cellpadding="5px">
+<tr>
+<th>Sys Column Name</th>
+<th>Default Value</th>
+<th>Explanation</th>
+</tr>
 <tr>
 <td>ledts</td>
-<td>COALESCE(LEAD("{{ get_value_by_column_attribute("is_ldts") }}" - INTERVAL '1 MICROSECOND') OVER (PARTITION BY "{{ get_value_by_column_attribute("is_hk") }}" ORDER BY "{{ get_value_by_column_attribute("is_ldts") }}"),{{ datavault4coalesce__string_to_timestamp(datavault4coalesce.config.timestamp_format, datavault4coalesce.config.end_of_all_times) }})</td>
+<td>See Transformation below</td>
 <td>The 'ledts' is the calculated load end date of a row. It is calculated when a new different row with is inserted, which contains different descriptive data to the same hashkey.
 </td>
 </tr>
 <tr>
 <td>is_current</td>
-<td>CASE WHEN LEAD("{{ get_value_by_column_attribute("is_ldts") }}" - INTERVAL '1 MICROSECOND') OVER (PARTITION BY "{{ get_value_by_column_attribute("is_hk") }}" ORDER BY "{{ get_value_by_column_attribute("is_ldts") }}") IS NULL THEN TRUE ELSE FALSE END</td>
+<td>See Transformation below</td>
 <td>The 'is_current' column indicates whether the current row is the latest one, containing the most actual data. It is calculated the same way as the 'ledts' column.
 </td>
 </tr>
-</tbody>
 </table>
+
+<b>'ledts'</b> Transformation expression:
+
+    COALESCE(
+      LEAD("{{ datavault4coalesce.config.ldts_alias }}" - INTERVAL '1 MICROSECOND')
+      OVER (
+        PARTITION BY "{{ get_value_by_column_attribute("is_hk") }}" 
+        ORDER BY 
+        "{{ datavault4coalesce.config.ldts_alias }}"),
+        {{ datavault4coalesce__string_to_timestamp(datavault4coalesce.config.timestamp_format, 
+          datavault4coalesce.config.end_of_all_times) }}
+      )
+
+<b>'is_current'</b> Transformation expression:
+
+    CASE 
+      WHEN 
+        LEAD("{{ datavault4coalesce.config.ldts_alias }}" - INTERVAL '1 MICROSECOND') 
+        OVER (PARTITION BY "{{ get_value_by_column_attribute("is_hk") }}" 
+        ORDER BY "{{ datavault4coalesce.config.ldts_alias }}") IS NULL 
+      THEN TRUE 
+      ELSE FALSE 
+    END
 
 ***
 

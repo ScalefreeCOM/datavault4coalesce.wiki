@@ -24,7 +24,7 @@ With datavault4coalesce you will get a lot of awesome features, including:
 
 To use the node types efficiently, there are a few prerequisites you need to provide:
 - Coalesce Environment connected to a Snowflake Instance
-- Basic Data Vault Knowledge
+- Basic Data Vault Knowledge (If this is new to you, check the following [Article](https://www.scalefree.com/what-is-data-vault/))
 - Fix me! Wie kann man das Tool installieren?
 
 <img src="" width=33% align=right>
@@ -32,7 +32,7 @@ To use the node types efficiently, there are a few prerequisites you need to pro
 ### Resources:
 - Learn more about coalesce [in the docs](https://docs.coalesce.io/docs)
 - Check out the [Scalefree-Blog](https://www.scalefree.com/blog/)
-- Blog Article about Datavault4Coalesce [Datavault4Coalesce Blog](https://www.scalefree.com/scalefree-newsletter/bring-your-data-vault-automation-to-the-next-level-with-datavault4coalesce/)
+- Blog Article about [Datavault4Coalesce Blog](https://www.scalefree.com/scalefree-newsletter/bring-your-data-vault-automation-to-the-next-level-with-datavault4coalesce/)
    - [PIT Tables](https://www.scalefree.com/scalefree-newsletter/point-in-time-tables-insurance/)
    - [Hash Keys in Data-Vault](https://www.scalefree.com/architecture/hash-keys-in-the-data-vault/)
 

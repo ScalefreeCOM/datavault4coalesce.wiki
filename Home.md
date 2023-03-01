@@ -4,7 +4,7 @@ Welcome to datavault4coalesce
 
 ***
 
-The following documentation sheds some light on the Jinja-macros that have been developed by Scalefree to make your Coalesce-Experience more comfortable!
+The following documentation sheds some light on the node types that have been developed by Scalefree to make your Coalesce-Experience more comfortable!
 The documentation can be found by clicking the links in the sidebar on the right side. In the documentation, the macros and their parameters are explained and further exemplified.
 
 ### Included Macros

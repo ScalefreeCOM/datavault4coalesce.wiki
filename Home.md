@@ -27,7 +27,6 @@ To use the node types efficiently, there are a few prerequisites you need to pro
 - Basic Data Vault Knowledge (If this is new to you, check the following [Article](https://www.scalefree.com/what-is-data-vault/))
 - Fix me! Wie kann man das Tool installieren?
 
-<img src="" width=33% align=right>
 
 ### Resources:
 - Learn more about coalesce [in the docs](https://docs.coalesce.io/docs)

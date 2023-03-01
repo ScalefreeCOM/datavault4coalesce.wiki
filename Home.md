@@ -1,6 +1,6 @@
 Welcome to datavault4coalesce
 <h1 align=center>Welcome to datavault4coalesce</h1>
-<img src="" width=100% align=center>
+[<img src="https://user-images.githubusercontent.com/81677440/196627704-e230a88f-270a-44b2-a07d-dcd06694bd48.jpg" width = 65% align = right>](https://www.scalefree.com)
 
 ***
 
@@ -35,6 +35,3 @@ To use the node types efficiently, there are a few prerequisites you need to pro
 - Blog Article about [Datavault4Coalesce Blog](https://www.scalefree.com/scalefree-newsletter/bring-your-data-vault-automation-to-the-next-level-with-datavault4coalesce/)
    - [PIT Tables](https://www.scalefree.com/scalefree-newsletter/point-in-time-tables-insurance/)
    - [Hash Keys in Data-Vault](https://www.scalefree.com/architecture/hash-keys-in-the-data-vault/)
-
-
-[<img src="https://user-images.githubusercontent.com/81677440/196627704-e230a88f-270a-44b2-a07d-dcd06694bd48.jpg" width = 65% align = right>](https://www.scalefree.com)

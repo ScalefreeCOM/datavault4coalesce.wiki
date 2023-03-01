@@ -19,6 +19,7 @@ With datavault4coalesce you will get a lot of awesome features, including:
 - Multi Batch Processing
 - Automatic PIT cleanup based on logarithmic snapshot logic
 - Pattern based on years of experience in Data Vault Loading
+- Virtual Load Enddate
 
 ### Requirements
 

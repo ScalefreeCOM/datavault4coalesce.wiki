@@ -46,19 +46,23 @@ No Sys Columns are added inside a Link Node.
 <h1>Example 1</h1>
 
 <h2>Description</h2>
-In this example a Link is being created. The source table is 'STG_REGION'. 
+In this example the Link 'NATION_REGION_L' is being created. The source table is 'STG_NATION'. 
+<br/><br/>
+<img width="528" alt="Link_neu_example_1" src="https://user-images.githubusercontent.com/108732085/223102630-754933a3-5108-45db-9415-8c50f980cab2.png">
 
 <b>Create the node:</b>
 
-* Select the 'STG_CUSTOMER_WIKI' and create the node 'LINK_STG_CUSTOMER_WIKI' with the node type 'Datavault4Coalesce: Link'
+* Select the 'STG_NATION' and create the node 'NATION_REGION_L' with the node type 'Datavault by Scalefree: Link'
 <br/><br/>
 
-<img width=75% src="https://user-images.githubusercontent.com/108732085/221168695-91e8f259-c1ca-4473-b472-c3da575119f8.png">
+<img width="920" alt="Link_neu_example_2" src="https://user-images.githubusercontent.com/108732085/223103401-def3eca4-629c-4b12-bc77-ef8a2c0bfbf6.png">
+
 <br/><br/>
 
+* The Links name will be created automatically. Rename the Link using your naming conventions. In this case rename it to 'NATION_REGION_L'. Also while having the Note open like in the Screenshot, delete all unnecessary columns, so that you only keep the Hashkey of the Link, the foreign hashkeys of the entities and the ldts aswell as the rsrc.
 
 
-* Rename the Link using your naming conventions. In this case rename it to 'customer_wiki_l'
+
 <br/><br/>
 
 <img width=75% src="https://user-images.githubusercontent.com/108732085/221169100-c5298dcc-49ff-4aef-956a-805c62521a57.png">

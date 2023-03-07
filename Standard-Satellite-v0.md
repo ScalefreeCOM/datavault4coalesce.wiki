@@ -39,20 +39,20 @@ In this example we got a standard satellite v0 with non privacy data. The source
 
 <b>Create the node:</b>
 
-<img width=75% alt="Sat v0 Node" src="https://user-images.githubusercontent.com/110449204/221156920-006b3d49-5254-4c22-aba6-4f6b82a51f99.png">
+<img width=75% alt="Sat v0 Node" src="https://user-images.githubusercontent.com/110449204/223392981-86b765e0-c3f9-439e-aec7-0d86ce2d8296.png">
 <br/><br/>
 
-* Select the 'STG_CUSTOMER_WIKI' and create the node 'SAT_v0_CUSTOMER_WIKI' with the node type 'Datavault4Coalesce: Satellite v0'
-* Rename the satellite using your naming conventions. In this case rename it to 'customer_wiki_n0_s'
+* Select the 'STG_CUSTOMER_WIKI' and create the node 'SAT_V0_STG_CUSTOMER_WIKI' with the node type 'Datavault by Scalefree: Satellite v0'
+* Rename the satellite using your naming conventions. In this case rename it to 'CUSTOMER_WIKI_N0_S'
 <br/><br/>
 
-<img width=75% alt="Sat v0 Columns" src="https://user-images.githubusercontent.com/110449204/221158529-c4dafa10-8734-4fd4-97f1-178b593e3691.png">
+<img width=75% alt="Sat v0 Columns" src="https://user-images.githubusercontent.com/110449204/223392999-5fec2e7b-8d07-4f19-902a-60565fcb5070.png">
 <br/><br/>
 
 * Open the node and delete all unnecessary columns, so that you only keep the Hashkey, Hashdiff, LoadDate Timestamp and Record Source aswell as the right descriptive data for that satellite
 <br/><br/>
 
-<img width=75% alt="Sat v0 Column Selector" src="https://user-images.githubusercontent.com/110449204/221159035-1bfe0f6e-b500-436c-8144-b217042f1dfe.png">
+<img width=75% alt="Sat v0 Column Selector" src="https://user-images.githubusercontent.com/110449204/223393010-37397921-2381-4c6f-84b5-5e4b0b7d4f33.png">
 <br/><br/>
 
 * In the Config section on the right there is a tab called 'Data Vault'
@@ -61,7 +61,7 @@ In this example we got a standard satellite v0 with non privacy data. The source
   * Select the hashdiff of this satellite and bring it to the right side in the 'Hashdiff Column' section
 <br/><br/>
 
-<img width=75% alt="Sat v0 Graph" src="https://user-images.githubusercontent.com/110449204/221164307-fc4a6b11-33a1-427e-9e46-3fe14ea6b984.png">
+<img width=75% alt="Sat v0 Graph" src="https://user-images.githubusercontent.com/110449204/223393025-8edae936-c22d-4d83-a978-d2062b55980c.png">
 <br/><br/>
 
 * Create and run the node

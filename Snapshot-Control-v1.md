@@ -1,111 +1,118 @@
-This macro creates a view that extends an existing control_snap_v0 table by dynamically changing information. These information include a logic to implement logarithmic snapshots. That means that the further I look into the past, the more coarsely the snapshots should be granulated. For example, I want to keep daily snapshots for the past 30 days, but I am not interested in daily snapshots for the past 10 years, and therefore I only keep weekly snaphots for the past 6 months, monthly snapshots for the past 3 years, and yearly snapshots forever. This procedure strongly reduces the number of active snapshots, and therefore also the number of rows, and the required computation inside all PITs and Bridges. This logic is optional and would be captured in a boolean column called 'is_active'.
+In the Snapshot_v1 table you define the logic of the active snapshot dates. This all happens by the user input. The active snapshot dates are then selectable in the snapshot-based tables to get the data from these specific dates. As this entity is stored as a view, no updates or incremental loads are necessary. Also only the past snapshot dates will be selected by the view, so it won't come to a conflict with the future dates.
 
-Whenever a logarithmic snapshot logic is used and picked up by PIT tables, a logic is required that deletes records out of PIT tables, that are no longer active. For this, a post_hook called "clean_up_pit" is provided in this package, that should be applied for each PIT table.
+***
 
+## User Configuration
 
-<u>In addition to that, a few other dynamic columns are generated:</u>
+As the configuration contains some kind of repetition, the fields will be explained for one case only, but is considered equal for all cases.
 
-<table border = "1" cellpadding = "5">
-
+<table style="border="1 cellpadding="5px">
 <tr>
-<th>Column</th>
-<th>Data Type</th>
+<th>Config Name</th>
+<th>Config Type</th>
+<th>Explanation</th>
+</tr>
+<td>Use Logarithmic Logic</td>
+<td>Toggle</td>
+<td>In the Config section on the right there is a tab called 'Use Logarithmic Logic'. Expand this and you get a toggle 'Use Logarithmic Logic'. The default value is 'TRUE'. Enable this to use your individual logic to active / deactivate snapshot dates. If this is set to 'FALSE', every sdts will be seen as active.
+</td>
+</tr>
+<td>As the configuration contains some kind of repetition, the following fields will be explained for one case only, but is considered equal for all cases.</td>
+<td></td>
+<td> It is the same logic for each of the following: 'Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'
+</td>
+</tr>
+<td>Keep {{...}} Snapshots forever</td>
+<td>Toggle</td>
+<td>In the Config section on the right there is a tab called '{{...}} Snapshot Logic'. It is only available if 'Use Logarithmic Logic' is set to 'TRUE'. It is also only available, if logically the options are not redundant. As an example, if you set 'Keep Monthly Snapshots forever' to true, the quarterly and yearly snapshots are also been kept forever, as monthly includes quarterly and yearly.
+<br/>At default set to false, this will determine whether the snapshots flagged as "IS_DAILY" will be kept forever.
+</td>
+</tr>
+<td>Duration</td>
+<td>textBox</td>
+<td>In the Config section on the right there is a tab called '{{...}} Snapshot Logic'. It is only available if 'Use Logarithmic Logic' is set to 'TRUE'. It is also only available, if logically the options are not redundant. As an example, if you set 'Keep Monthly Snapshots forever' to true, this option won't be available from 'Monthly Snapshot Logic' forward, as you keep all the snapshots, and the duration is automatically set to infinite.
+<br/>A default value is set. At this point you define for how long the snapshots will be kept active.
+</td>
+</tr>
+<td>Time Unit</td>
+<td>dropdownSelector</td>
+<td>In the Config section on the right there is a tab called '{{...}} Snapshot Logic'. It is only available if 'Use Logarithmic Logic' is set to 'TRUE'. It is also only available, if logically the options are not redundant. As an example, if you set 'Keep Monthly Snapshots forever' to true, this option won't be available from 'Monthly Snapshot Logic' forward, as you keep all the snapshots, and the duration is automatically set to infinite.
+<br/>A default value is set. At this point you define for how long the snapshots will be kept active. At this point you set the time unit for the duration; 'DAY', 'WEEK', 'MONTH', 'QUARTER', 'YEAR'
+</td>
+</tr>
+</table>
+
+***
+
+## System Columns
+
+<table style="border="1 cellpadding="5px">
+<tr>
+<th>Sys Column Name</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
-<td>is_latest</td>
-<td>boolean</td>
-<td> Captures if a sdts is the latest one inside the snapshot table. There is always only one snapshot inside the view, that has TRUE here.
+<td>IS_ACTIVE</td>
+<td></td>
+<td>
+The user defined logic will set this to 'TRUE', when one of the requirements is met. Like is it the beginning of a month within the set duration.
 </td>
 </tr>
-<tr>
-<td>is_current_year</td>
-<td>boolean</td>
-<td>Captures if a sdts is part of the current calender year.
+<td>IS_LATEST</td>
+<td></td>
+<td>
+If the sdts is the latest one in the view, this value will be set tot 'TRUE'.
 </td>
 </tr>
-<tr>
-<td>is_last_year</td>
-<td>boolean</td>
-<td>Captures if a sdts is part of the last calender year.
+<td>IS_CURRENT_YEAR</td>
+<td></td>
+<td>
+This defines if the sdts is within the current calendar year.
 </td>
 </tr>
-<tr>
-<td>is_rolling_year</td>
-<td>boolean</td>
-<td>Captures if a sdts is inside the past year, starting from the current date.
+<td>IS_LAST_YEAR</td>
+<td></td>
+<td>
+This defines if the sdts is within the last calendar year.
 </td>
 </tr>
-<tr>
-<td>is_last_rolling_year</td>
-<td>boolean</td>
-<td>Captures if a sdts is inside the range that starts two years ago (from the current date) and ranges until one year ago (from the current date).
+<td>IS_ROLLING_YEAR</td>
+<td></td>
+<td>
+This defines if the sdts is within the relative year. So as an example, with the current date of '2022-06-07' the date '2021-08-31' is flagged as 'TRUE', '2021-06-01' will be flagged as 'FALSE'.
 </td>
 </tr>
-
+<td>IS_LAST_ROLLING_YEAR</td>
+<td></td>
+<td>
+This defines if the sdts is within the last relative year. The logic is the same as above, but relates to the last rolling year.
+</td>
+</tr>
 </table>
 
-<table border = "1" cellpadding = "5">
-
-<tr>
-<th>Parameters</th>
-<th>Data Type</th>
-<th>Explanation</th>
-</tr>
-<tr>
-<td>control_snap_v0</td>
-<td>string</td>
-<td>The name of the underlying version 0 control snapshot table. Needs to be available as a dbt model.
-</td>
-</tr>
-<tr>
-<td>log_logic</td>
-<td>dictionary</td>
-<td>Defining the desired durations of each granularity. Available granularities are 'daily', 'weekly', 'monthly', and 'yearly'. For each granularity the duration can be defined as an integer, and the time unit for that duration.  The units include (in BigQuery): DAY, WEEK, MONTH, QUARTER, YEAR. Besides defining a duration and a unit for each granularity, there is also the option to set a granularity to 'forever'. E.g. reporting requires daily snapshots for 3 months, and after that the monthly snapshots should be kept forever.
-<p>If log_logic is not set, no logic will be applied, and all snapshots will stay active. The other dynamic columns are calculated anyway. </p>
-
-The duration is always counted from the current date.
-</td>
-</tr>
-
-</table>
+***
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='view') }}
+<b>Create the node:</b>
 
-        {%- set yaml_metadata -%}
-        control_snap_v0: 'control_snap_v0'
-        log_logic: 
-            daily:
-                duration: 3
-                unit: 'MONTH'
-            weekly:
-                duration: 1
-                unit: 'YEAR'
-            monthly:
-                duration: 5
-                unit: 'YEAR'
-            yearly:
-                forever: true
-        {%- endset -%}    
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/223369723-f1ad501c-a05b-4f09-a352-6ae9a8731366.png">
+<br/><br/>
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+* In the Browser, select the 'SNAPSHOT_v0_WIKI' and create a new node 'Datavault by Scalefree: Snapshot v1'
+<br/><br/>
 
-        {%- set control_snap_v0 = metadata_dict['control_snap_v0'] -%}
-        {%- set log_logic = metadata_dict['log_logic'] -%}
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/223369732-8591a604-0c66-4033-acdb-e024b863caf4.png">
+<br/><br/>
 
-        {{ datavault4dbt.control_snap_v1(control_snap_v0=control_snap_v0,
-                                        log_logic=log_logic) }}
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/223369736-d7e26a33-5e08-4e29-b071-14e6f80d0b35.png">
+<br/><br/>
 
-<h2>Description</h2>
+* Define the logic whether you want to keep all snapshot dates or use the logarithmic logic
+<br/><br/>
 
-* <b>control_snap_v0:</b>
-    * <i>control_snap_v0:</i> The name of the underlying version 0 control snapshot table.
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/223369749-46c341a3-24ed-428e-9977-a83b92965c26.png">
+<br/><br/>
 
-* <b>log_logic:</b> For the selectable options of the granularity of the snapshots and the units of maintaining the snapshots, please look at the table above.
-    * <b>daily:</b> Daily snapshots are kept 3 months.
-    * <b>weekly:</b> Weekly snapshots are kept 1 years.
-    * <b>monthly:</b> Monthly snapshots are kept 5 years.
-    * <b>yearly:</b> Yearly snapshots are kept forever.
-                              
+* Create the node

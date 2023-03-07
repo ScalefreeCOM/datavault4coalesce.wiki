@@ -1,108 +1,138 @@
-This macro creates a snapshot table to control snapshot-based tables like PITs and Bridges. The snapshot table will hold daily snapshots starting at a specific start_date and has a configurable daytime. Usual application would involve creating one snapshot table per Data Vault environment, and therefor creating one dbt model using this macro. The model needs to be scheduled daily, with a execution time that matches your desired snapshot time, since the macro automatically inserts all snapshots until the current day, no matter which time it is, and a snapshot for 08:00:00 should be calculated at that time. So if the snapshot table is configured to have a 'daily_snapshot_time' of '07:00:00', all snapshots in the table will have the timestamp '07:00:00'. Therefore you need to schedule the building of the snapshot table also to '07:00:00'.
+This node creates the snapshot table to control snapshot-based tables like PITs. The snapshot table will hold daily snapshot start at a specific, user defined start date. The table is amterialized, thus to prevent daily loading, the end date will be set manually to pre-calculate the end date.
 
+***
 
+## User Configuration
 
-<u>In addition to the actual snapshot-datetimestamp (sdts), the macro generates the following columns:</u>
-
-
-<table border = "1" cellpadding = "5">
-
+<table style="border="1 cellpadding="5px">
 <tr>
-<th>Column</th>
-<th>Data Type</th>
+<th>Config Name</th>
+<th>Config Type</th>
+<th>Explanation</th>
+</tr>
+<td>Snapshot Start Date</td>
+<td>textBox</td>
+<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a text box 'Snapshot Start Date (yyyy-mm-dd)'. A default value is set. The format has to be 'yyyy-mm-dd', any other format will definitely lead to an error. This defines the start date of the SNAPSHOT_v0 table, so the oldest date available later in snapshot-based tables.
+</td>
+</tr>
+<td>Snapshot End Date</td>
+<td>textBox</td>
+<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a text box 'Snapshot End Date (yyyy-mm-dd)'. A default value is set. The format has to be 'yyyy-mm-dd', any other format will definitely lead to an error. This defines the end date of the SNAPSHOT_v0 table, so the last date that is loaded into the table.
+</td>
+</tr>
+<td>Daily Snapshot Time</td>
+<td>textBox</td>
+<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a text box 'Daily Snapshot Time (hh:mm:ss)'. A default value is set. The format has to be 'hh:mm:ss', any other format will definitely lead to an error. This defines the daily snapshot time, as the values in the tables are timestamps.
+</td>
+</tr>
+</table>
+
+***
+
+## System Columns
+
+<table style="border="1 cellpadding="5px">
+<tr>
+<th>Sys Column Name</th>
+<th>Default Value</th>
 <th>Explanation</th>
 </tr>
 <tr>
-<td>replacement_sdts</td>
-<td>timestamp</td>
-<td>Allows users to replace a sdts with another one, without having to update the actual sdts column. By default this column is filled with the regular sdts.
+<td>SDTS</td>
+<td>2020-01-01 07:00:00 (Start Date)</td>
+<td>
+The sdts is the snapshot date timestamp. It is the daily snapshot date and time beginning with the user set values in the config section. It ends on the given snapshot end date.
 </td>
 </tr>
-<tr>
-<td>caption</td>
-<td>string</td>
-<td>Allows users to title their snapshots. Examples would be something like: 'Christmas 2022', or 'End-of-year report 2021'. By default this is filled with 'Snapshot {sdts}', holding the respective sdts.
+<td>FORCE_ACTIVE</td>
+<td>TRUE</td>
+<td>
+The FORCE_ACTIVE column is a boolean, basically set as true, to individually join later on in the snapshot based tables on every snapshot date. <b><i>FIXME
 </td>
 </tr>
-<tr>
-<td>is_hourly</td>
-<td>boolean</td>
-<td>Captures if the time of a sdts is on an exact hours, meaning minutes=0 and seconds=0. All sdts created by this macro are daily and therefor always hourly, but this column enables future inserts of custom, user-defined sdts.
+<td>REPLACEMENT_SDTS</td>
+<td>SDTS</td>
+<td>
+<b><i>FIXME
 </td>
 </tr>
-<tr>
-<td>is_daily</td>
-<td>boolean</td>
-<td>Captures if the time of a sdts is on exactly midnight, meaning hours=0, minutes=0 and seconds=0. This depends on your desired daily_snapshot_time, but is not used by the downstream macros, and just generates additional metadata for potential future use.
+<td>CAPTION</td>
+<td>CONCAT('Snapshot ', DATE("sdts"))</td>
+<td>
+The caption of the snapshot.
 </td>
 </tr>
-<tr>
-<td>is_weekly</td>
-<td>boolean</td>
-<td>Captures if the day of the week of a sdts is monday.
+<td>IS_HOURLY</td>
+<td>CASE
+<br/>WHEN EXTRACT(MINUTE FROM "sdts") = 0 AND EXTRACT(SECOND FROM "sdts") = 0 THEN TRUE
+<br/>ELSE FALSE</td>
+<td>
+In case the snapshot date timestamp is set to an full hour (hh:00:00) this value is set to 'TRUE'.
 </td>
 </tr>
-<tr>
-<td>is_monothly</td>
-<td>boolean</td>
-<td>Captures if a sdts is the first day of a month.
+<td>IS_DAILY</td>
+<td>CASE
+<br/>WHEN EXTRACT(HOUR FROM "sdts") = 0 AND EXTRACT(MINUTE FROM "sdts") = 0 AND EXTRACT(SECOND FROM "sdts") = 0 THEN <br/>TRUE
+<br/>ELSE FALSE</td>
+<td>
+In case the snapshot date timestamp is set to exactly 12am (00:00:00) this value is set to 'TRUE'.
 </td>
 </tr>
-<tr>
-<td>is_yearly</td>
-<td>boolean</td>
-<td>Captures if a sdts is the first day of a year
+<td>IS_BEGINNING_OF_WEEK</td>
+<td>CASE
+<br/>WHEN EXTRACT(DAYOFWEEK FROM  "sdts") = 1 THEN TRUE
+<br/>ELSE FALSE</td>
+<td>
+In case the day of snapshot date is the first day of the week this value is set to 'TRUE'.
 </td>
 </tr>
-<tr>
-<td>comment</td>
-<td>string</td>
-<td>Allows users to write custom comments for each sdts. By default this column is set to NULL.
+<td>IS_BEGINNING_OF_MONTH</td>
+<td>CASE
+<br/>WHEN EXTRACT(DAY FROM "sdts") = 1 THEN TRUE
+<br/>ELSE FALSE</td>
+<td>
+In case the day of snapshot date is the first day of the month this value is set to 'TRUE'.
+</td>
+</tr>
+<td>IS_BEGINNING_OF_QUARTER</td>
+<td>CASE
+<br/>WHEN EXTRACT(DAY FROM "sdts") = 1 AND EXTRACT(MONTH FROM "sdts") in (1, 4, 7, 10) THEN TRUE
+<br/>ELSE FALSE</td>
+<td>
+In case the day of snapshot date is the first day of the quarter (Months 1, 4, 7, 10) this value is set to 'TRUE'.
+</td>
+</tr>
+<td>IS_BEGINNING_OF_YEAR</td>
+<td>CASE
+<br/>WHEN EXTRACT(DAY FROM "sdts") = 1 AND EXTRACT(MONTH FROM "sdts") = 1 THEN TRUE
+<br/>ELSE FALSE</td>
+<td>
+In case the month of the snapshot date is the first month of the year and the day of snapshot date is the first day of the month this value is set to 'TRUE'.
 </td>
 </tr>
 
 </table>
 
-<table border = "1" cellpadding = "5">
-
-<tr>
-<th>Parameters</th>
-<th>Data Type</th>
-<th>Explanation</th>
-</tr>
-<tr>
-<td>start_date</td>
-<td>date</td>
-<td>Defines the earliest date that should be available inside the snapshot_table. The format of this date must be 'YYYY-MM-DD'.       
-</td>
-</tr>
-<tr>
-<td>daily_snapshot_time</td>
-<td>time</td>
-<td>Defines the time that your daily snapshots should have. Usually this is either something right before daily business starts, or after daily business is over. Needs to be in the format 'hh:mm:ss'. 
-</td>
-</tr>
-
-</table>
+***
 
 <h1>Example 1</h1>
 
-        {{ config(materialized='incremental') }}
+<b>Create the node:</b>
 
-        {%- set yaml_metadata -%}
-        start_date: '2015-01-01'
-        daily_snapshot_time: '07:30:00'
-        {%- endset -%}    
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/223346939-d4de3ed3-7178-4b66-82a6-937a64e545a9.png">
+<br/><br/>
 
-        {%- set metadata_dict = fromyaml(yaml_metadata) -%}
+* In the Browser, on the left side next to 'Search...' field click on the + (plus) to create a new undependent node
+* Hover over 'Create New Node' and select 'Datavault by Scalefree: Snaptshot v0'
+<br/><br/>
 
-        {%- set start_date = metadata_dict['start_date'] -%}
-        {%- set daily_snapshot_time = metadata_dict['daily_snapshot_time'] -%}
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/223347584-a662148e-1234-4e1e-bfb4-2c2722fbff7c.png">
+<br/><br/>
 
-        {{ datavault4dbt.control_snap_v0(start_date=start_date,
-                                        daily_snapshot_time=daily_snapshot_time) }}     
+* Define the Snapshot Start Date, Snapshot End Date and Daily Snapshot Time
+<br/><br/>
 
-<h2>Description</h2>
+<img width=75% alt="HUB Customer Graph" src="https://user-images.githubusercontent.com/110449204/223347640-fa112471-a17c-4b2f-a487-b313df6ea450.png">
+<br/><br/>
 
-* <b>start_date:</b> The parameter start_date has to be in the format 'YYYY-MM-DD'. With the start_date set to '2015-01-01', the snapshot table would hold daily snapshots beginning at 2015. 
-* <b>daily_snapshot_time:</b> '07:30:00' The snapshots inside this table would all have the time '07:30:00'. Must be set in the format 'hh:mm:ss'.                                    
+* Create and run the node

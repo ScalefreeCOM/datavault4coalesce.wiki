@@ -10,7 +10,6 @@
 ##### "Standard Satellite v1":Standard-Satellite-v1
 ### Business Vault
 #### "PIT":PIT
-##### "Hook Cleanup PITs":Hook-Cleanup-Pits
 #### Snapshot Control
 ##### "Snapshot Control v0":Snapshot-Control-v0
 ##### "Snapshot Control v1":Snapshot-Control-v1

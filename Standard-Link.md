@@ -85,9 +85,9 @@ In this example the Link 'NATION_REGION_L' is being created. The source table is
 
 * <b>Source:</b> The source table that you want to use for this Link is the referring Staging Table that the entities use, that you want to create a relation between.
 
-* <b>ldts:</b> The ldts is a system genereted column. It is set in the staging table. 
+* <b>LDTS:</b> The ldts is a system genereted column. It is set in the staging table. 
 
-* <b>rsrc:</b> The rsrc is a system genereted column. The value is set in the 'Transform' field, in this example with the Jinja Expression '{{recordsource()}}' which refers to th source table.
+* <b>RSRC:</b> The rsrc is a system genereted column. The value is set in the 'Transform' field, in this example with the Jinja Expression '{{recordsource()}}' which refers to th source table.
 
 * <b>hashed_columns:</b>
 

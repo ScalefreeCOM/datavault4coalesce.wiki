@@ -26,15 +26,15 @@ The "Datavault4Coalesce: Hub" node creates a link entity, connecting two or more
 </td>
 </tr>
 <tr>
-<td>ldts</td>
+<td>LDTS</td>
 <td>timestamp</td>
-<td> Name of the ldts column inside the Link. The defined ldts of the stage will be used.
+<td> Name of the LDTScolumn inside the Link. The defined LDTS of the stage will be used.
 </td>
 </tr>
 <tr>
-<td>rsrc</td>
+<td>RSRC</td>
 <td>string</td>
-<td>Name of the rsrc column inside the Link. The defined rsrc of the stage will be used.
+<td>Name of the RSRCcolumn inside the Link. The defined RSRC of the stage will be used.
 </td>
 </tr>
 </table>
@@ -85,9 +85,9 @@ In this example the Link 'NATION_REGION_L' is being created. The source table is
 
 * <b>Source:</b> The source table that you want to use for this Link is the referring Staging Table that the entities use, that you want to create a relation between.
 
-* <b>ldts:</b> The ldts is a system genereted column. It is set in the staging table. 
+* <b>LDTS:</b> The ldts is a system genereted column. It is set in the staging table. 
 
-* <b>rsrc:</b> The rsrc is a system genereted column. The value is set in the 'Transform' field, in this example with the Jinja Expression '{{recordsource()}}' which refers to th source table.
+* <b>RSRC:</b> The rsrc is a system genereted column. The value is set in the 'Transform' field, in this example with the Jinja Expression '{{recordsource()}}' which refers to th source table.
 
 * <b>hashed_columns:</b>
 

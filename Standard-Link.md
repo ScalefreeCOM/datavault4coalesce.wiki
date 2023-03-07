@@ -13,28 +13,7 @@ The "Datavault4Coalesce: Hub" node creates a link entity, connecting two or more
 <tr>
 <td>Link Hashkey Column</td>
 <td>string</td>
-<td>Name of the link hashkey column of the Link. Should got calculated out of all business keys inside the link. 
-</td>
-</tr>
-<tr>
-<td>Foreign Hashkeys</td>
-<td>string</td>
-<td>Name of the hashkey columns that refer to the other Link entities. All hashkey columns must be available inside the stage area. One oolumn per refered entitiy. 
-</td>
-</tr>
-<tr>
-</td>
-</tr>
-<tr>
-<td>LDTS</td>
-<td>timestamp</td>
-<td> Name of the LDTScolumn inside the Link. The defined LDTS of the stage will be used.
-</td>
-</tr>
-<tr>
-<td>RSRC</td>
-<td>string</td>
-<td>Name of the RSRCcolumn inside the Link. The defined RSRC of the stage will be used.
+<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Link Hashkey Column'. Select the hashkey of this Link and bring it to the right side. 
 </td>
 </tr>
 </table>
@@ -112,3 +91,42 @@ In this example the Link 'NATION_REGION_L' is being created. The source table is
             COMMENT 'If available, replace with existing column from source.'
         )
         COMMENT = 'Nation data as defined by TPC-H'
+***
+
+INSERT INTO
+  "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L"
+WITH
+  incoming AS (
+    SELECT DISTINCT
+      "STG_NATION"."HK_NATION_REGION_L" AS "HK_NATION_REGION_L",
+      "STG_NATION"."HK_NATION_H" AS "HK_NATION_H",
+      "STG_NATION"."HK_REGION_H" AS "HK_REGION_H",
+      "STG_NATION"."LDTS" AS "LDTS",
+      "STG_NATION"."RSRC" AS "RSRC"
+    FROM
+      "COALESCE_WORKSHOP"."CORE"."STG_NATION" "STG_NATION"
+  ),
+  new_records AS (
+    SELECT
+      "SRC".*
+    FROM
+      incoming "SRC"
+    WHERE
+      NOT EXISTS (
+        SELECT
+          1
+        FROM
+          "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L" "TGT"
+        WHERE
+          "SRC"."HK_NATION_REGION_L" = "TGT"."HK_NATION_REGION_L"
+      ) QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY
+          "HK_NATION_REGION_L"
+        ORDER BY
+          "LDTS"
+      ) = 1
+  )
+SELECT
+  *
+FROM
+  new_records

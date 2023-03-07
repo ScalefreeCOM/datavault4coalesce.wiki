@@ -94,3 +94,51 @@ In this example we got a standard satellite v0 with non privacy data. The source
 
 * Create the node
 <br/><br/>
+
+***
+
+<h2>Generated SQL Code of Example</h2>
+
+      CREATE OR REPLACE VIEW
+        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_N1_S" (
+          "HK_CUSTOMER_H",
+          "HD_CUSTOMER_N_S",
+          "LDTS"
+          COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
+          "RSRC"
+          COMMENT 'The Record Source (RSRC) describes the source of this data.',
+          "C_ACCTBAL",
+          "C_MKTSEGMENT",
+          "C_COMMENT",
+          "LEDTS",
+          "IS_CURRENT"
+        )
+      COMMENT = 'Customer data as defined by TPC-H' AS
+      SELECT
+        "CUSTOMER_WIKI_N0_S"."HK_CUSTOMER_H" AS "HK_CUSTOMER_H",
+        "CUSTOMER_WIKI_N0_S"."HD_CUSTOMER_N_S" AS "HD_CUSTOMER_N_S",
+        "CUSTOMER_WIKI_N0_S"."LDTS" AS "LDTS",
+        "CUSTOMER_WIKI_N0_S"."RSRC" AS "RSRC",
+        "CUSTOMER_WIKI_N0_S"."C_ACCTBAL" AS "C_ACCTBAL",
+        "CUSTOMER_WIKI_N0_S"."C_MKTSEGMENT" AS "C_MKTSEGMENT",
+        "CUSTOMER_WIKI_N0_S"."C_COMMENT" AS "C_COMMENT",
+        COALESCE(
+          LEAD("LDTS" - INTERVAL '1 MICROSECOND') OVER (
+            PARTITION BY
+              "HK_CUSTOMER_H"
+            ORDER BY
+              "LDTS"
+          ),
+          TO_TIMESTAMP('8888-12-31T23:59:59', 'YYYY-MM-DDTHH24:MI:SS')
+        ) AS "LEDTS",
+        CASE
+          WHEN LEAD("LDTS" - INTERVAL '1 MICROSECOND') OVER (
+            PARTITION BY
+              "HK_CUSTOMER_H"
+            ORDER BY
+              "LDTS"
+          ) IS NULL THEN TRUE
+          ELSE FALSE
+        END AS "IS_CURRENT"
+      FROM
+        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_N0_S" "CUSTOMER_WIKI_N0_S"

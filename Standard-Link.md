@@ -112,4 +112,3 @@ In this example the Link 'NATION_REGION_L' is being created. The source table is
             COMMENT 'If available, replace with existing column from source.'
         )
         COMMENT = 'Nation data as defined by TPC-H'
-***

@@ -26,15 +26,15 @@ The "Datavault4Coalesce: Hub" node creates a link entity, connecting two or more
 </td>
 </tr>
 <tr>
-<td>ldts</td>
+<td>LDTS</td>
 <td>timestamp</td>
-<td> Name of the ldts column inside the Link. The defined ldts of the stage will be used.
+<td> Name of the LDTScolumn inside the Link. The defined LDTS of the stage will be used.
 </td>
 </tr>
 <tr>
-<td>rsrc</td>
+<td>RSRC</td>
 <td>string</td>
-<td>Name of the rsrc column inside the Link. The defined rsrc of the stage will be used.
+<td>Name of the RSRCcolumn inside the Link. The defined RSRC of the stage will be used.
 </td>
 </tr>
 </table>

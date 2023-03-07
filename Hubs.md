@@ -80,3 +80,96 @@ In this example we got a multi source Hub. The source tables are 'STG_CUSTOMER_W
 
 * After creating and running the Hub node, the lineage on the graph will update
 <br/><br/>
+
+***
+
+<h2>Generated SQL Code of Example 2</h2>
+
+      CREATE OR REPLACE TABLE
+        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" (
+          "HK_CUSTOMER_H" STRING,
+          "C_CUSTKEY" NUMBER (38, 0) NOT NULL,
+          "LDTS" TIMESTAMP
+          COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
+          "RSRC" STRING
+          COMMENT 'The Record Source (RSRC) describes the source of this data.'
+        )
+      COMMENT = 'Customer data as defined by TPC-H'
+
+***
+
+      INSERT INTO
+        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H"
+      WITH
+        incoming AS (
+          SELECT DISTINCT
+            "STG_CUSTOMER_WIKI"."HK_CUSTOMER_H" AS "HK_CUSTOMER_H",
+            "STG_CUSTOMER_WIKI"."C_CUSTKEY" AS "C_CUSTKEY",
+            "STG_CUSTOMER_WIKI"."LDTS" AS "LDTS",
+            "STG_CUSTOMER_WIKI"."RSRC" AS "RSRC"
+          FROM
+            "COALESCE_WORKSHOP"."CORE"."STG_CUSTOMER_WIKI" "STG_CUSTOMER_WIKI"
+        ),
+        new_records AS (
+          SELECT
+            "SRC".*
+          FROM
+            incoming "SRC"
+          WHERE
+            NOT EXISTS (
+              SELECT
+                1
+              FROM
+                "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" "TGT"
+              WHERE
+                "SRC"."HK_CUSTOMER_H" = "TGT"."HK_CUSTOMER_H"
+            ) QUALIFY ROW_NUMBER() OVER (
+              PARTITION BY
+                "HK_CUSTOMER_H"
+              ORDER BY
+                "LDTS"
+            ) = 1
+        )
+      SELECT
+        *
+      FROM
+        new_records
+
+***
+
+      INSERT INTO
+        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H"
+      WITH
+        incoming AS (
+          SELECT DISTINCT
+            "STG_ORDERS_WIKI"."HK_CUSTOMER_H" AS "HK_CUSTOMER_H",
+            "STG_ORDERS_WIKI"."O_CUSTKEY" AS "C_CUSTKEY",
+            "STG_ORDERS_WIKI"."LDTS" AS "LDTS",
+            "STG_ORDERS_WIKI"."RSRC" AS "RSRC"
+          FROM
+            "COALESCE_WORKSHOP"."CORE"."STG_ORDERS_WIKI" "STG_ORDERS_WIKI"
+        ),
+        new_records AS (
+          SELECT
+            "SRC".*
+          FROM
+            incoming "SRC"
+          WHERE
+            NOT EXISTS (
+              SELECT
+                1
+              FROM
+                "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" "TGT"
+              WHERE
+                "SRC"."HK_CUSTOMER_H" = "TGT"."HK_CUSTOMER_H"
+            ) QUALIFY ROW_NUMBER() OVER (
+              PARTITION BY
+                "HK_CUSTOMER_H"
+              ORDER BY
+                "LDTS"
+            ) = 1
+        )
+      SELECT
+        *
+      FROM
+        new_records

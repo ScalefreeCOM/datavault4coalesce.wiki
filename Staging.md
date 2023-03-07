@@ -66,6 +66,7 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
    
     * <i>HK_NATION_REGION_L:</i> A hashkey of a Link called 'HK_NATION_REGION_L' is defined, that is calculated out of the business keys 'N_NATIONKEY' and 'N_REGIONKEY'.
 
+***
 
 <h2>Generated SQL Code of Example 1</h2>
 
@@ -160,6 +161,7 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
    
     * <i>HK_ORDERS_CUSTOMER_L:</i> A hashkey of a Link called 'HK_ORDERS_CUSTOMER_L' is defined, that is calculated out of the business keys 'O_ORDERKEY' and 'O_CUSTKEY'.
 
+***
 
 <h2>Generated SQL Code of Example 2</h2>
 

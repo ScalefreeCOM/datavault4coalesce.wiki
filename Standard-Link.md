@@ -97,6 +97,8 @@ In this example the Link 'NATION_REGION_L' is being created. The source table is
   
     * <i>HK_NATION_REGION_L:</i> The hashkey of the link. It is defined in the staging table and is calculated out of the business keys 'N_NATIONKEY' and 'N_REGIONKEY'.
 
+***
+
 <h2>Generated SQL Code of Example</h2>
 
     CREATE OR REPLACE TABLE

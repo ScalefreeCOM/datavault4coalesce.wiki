@@ -93,40 +93,40 @@ In this example the Link 'NATION_REGION_L' is being created. The source table is
         COMMENT = 'Nation data as defined by TPC-H'
 ***
 
-INSERT INTO
-  "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L"
-WITH
-  incoming AS (
-    SELECT DISTINCT
-      "STG_NATION"."HK_NATION_REGION_L" AS "HK_NATION_REGION_L",
-      "STG_NATION"."HK_NATION_H" AS "HK_NATION_H",
-      "STG_NATION"."HK_REGION_H" AS "HK_REGION_H",
-      "STG_NATION"."LDTS" AS "LDTS",
-      "STG_NATION"."RSRC" AS "RSRC"
-    FROM
-      "COALESCE_WORKSHOP"."CORE"."STG_NATION" "STG_NATION"
-  ),
-  new_records AS (
-    SELECT
-      "SRC".*
-    FROM
-      incoming "SRC"
-    WHERE
-      NOT EXISTS (
-        SELECT
-          1
+    INSERT INTO
+    "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L"
+    WITH
+    incoming AS (
+        SELECT DISTINCT
+        "STG_NATION"."HK_NATION_REGION_L" AS "HK_NATION_REGION_L",
+        "STG_NATION"."HK_NATION_H" AS "HK_NATION_H",
+        "STG_NATION"."HK_REGION_H" AS "HK_REGION_H",
+        "STG_NATION"."LDTS" AS "LDTS",
+        "STG_NATION"."RSRC" AS "RSRC"
         FROM
-          "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L" "TGT"
+        "COALESCE_WORKSHOP"."CORE"."STG_NATION" "STG_NATION"
+    ),
+    new_records AS (
+        SELECT
+        "SRC".*
+        FROM
+        incoming "SRC"
         WHERE
-          "SRC"."HK_NATION_REGION_L" = "TGT"."HK_NATION_REGION_L"
-      ) QUALIFY ROW_NUMBER() OVER (
-        PARTITION BY
-          "HK_NATION_REGION_L"
-        ORDER BY
-          "LDTS"
-      ) = 1
-  )
-SELECT
-  *
-FROM
-  new_records
+        NOT EXISTS (
+            SELECT
+            1
+            FROM
+            "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L" "TGT"
+            WHERE
+            "SRC"."HK_NATION_REGION_L" = "TGT"."HK_NATION_REGION_L"
+        ) QUALIFY ROW_NUMBER() OVER (
+            PARTITION BY
+            "HK_NATION_REGION_L"
+            ORDER BY
+            "LDTS"
+        ) = 1
+    )
+    SELECT
+    *
+    FROM
+    new_records

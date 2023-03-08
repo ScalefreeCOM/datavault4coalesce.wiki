@@ -7,7 +7,9 @@ Datavault4Coalesce by Scalefree is highly customizable by using many global vari
 ## Prerequisites
 
  The default values of those variables are set inside the macros section. You get there by opening your Coalesce environment, then clicking on the settings symbol in the lower left of your screen named "Build Settings" and in the tab that opens up you find the macros section. It's best practice to configure your variables by setting a namespace. 
- Here's some example code: 
+ The variables are set in a json-type format, so there is always a key and the referring value. The key is the name of the variable. 
+ 
+ Here's some example code, on how to set the namespace and how to set variables: 
 
     {%- set datavault4coalesce = namespace(
 
@@ -41,10 +43,13 @@ Datavault4Coalesce by Scalefree is highly customizable by using many global vari
     ) -%}
 
 ---
-## Calling variables and using the namespace
 
 ## Variables and their usages
 All the following variables are __prefixed with the name of the namespace, in this example *datavault4coalesce.*__
+
+To use the variables, you call the namespace (datavault4coalesce) seperated by a dot, then the dictionary of the variables (config) and then the variable you want to call.
+
+So if you wan to call the variable ldts_alias you would use __*datavault4coalesce.config.ldts_alias*__
 
 ### Column aliases
 

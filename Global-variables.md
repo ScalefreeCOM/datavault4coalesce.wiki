@@ -44,7 +44,7 @@ Datavault4Coalesce by Scalefree is highly customizable by using many global vari
 ## Calling variables and using the namespace
 
 ## Variables and their usages
-All the following variables are __prefixed with *datavault4dbt.*__
+All the following variables are __prefixed with the name of the namespace, in this example *datavault4coalesce.*__
 
 ### Column aliases
 

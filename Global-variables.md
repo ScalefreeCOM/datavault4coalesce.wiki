@@ -1,14 +1,47 @@
 # Global Variables
 
-datavault4dbt is highly customizable by using many global variables. Since they are applied on multiple levels, a high rate of standardization across your data vault 2.0 solution is guaranteed.
+Datavault4Coalesce by Scalefree is highly customizable by using many global variables. Since they are applied on multiple levels, a high rate of standardization across your data vault 2.0 solution is guaranteed.
 
 ---
 
 ## Prerequisites
 
- The default values of those variables are set inside the packages `dbt_project.yml` under `<your_dbt_project>/dbt_packages/datavault4dbt/dbt_project.yml` and should be copied to your own `dbt_project.yml`. Copy all variables defined under the keyword `vars`, and paste them under the keyword `vars`in your file. 
+ The default values of those variables are set inside the macros section. You get there by opening your Coalesce environment, then clicking on the settings symbol in the lower left of your screen named "Build Settings" and in the tab that opens up you find the macros section. It's best practice to configure your variables by setting a namespace. 
+ Here's some example code: 
+
+    {%- set datavault4coalesce = namespace(
+
+        config = {
+        "ldts_alias": "LDTS",
+        "rsrc_alias": "RSRC", 
+        "ledts_alias": "LEDTS", 
+        "snapshot_trigger_column": "IS_ACTIVE",
+        "sdts_alias": "SDTS", 
+        "stg_alias": "STG", 
+        "is_current_col_alias": "IS_CURRENT", 
+        "hash": "MD5", 
+        "hash_datatype": "STRING", 
+        "hashkey_input_case_sensitive": "FALSE", 
+        "hashdiff_input_case_sensitive": "TRUE",
+        "copy_rsrc_ldts_input_columns": "false",  
+        "beginning_of_all_times": "0001-01-01T00:00:01", 
+        "end_of_all_times": "8888-12-31T23:59:59",
+        "timestamp_format": "YYYY-MM-DDTHH24:MI:SS", 
+        "default_unknown_rsrc": "SYSTEM", 
+        "default_error_rsrc": "ERROR", 
+        "rsrc_default_dtype": "STRING", 
+        "stg_default_dtype": "STRING", 
+        "derived_columns_default_dtype": "STRING",
+        "error_value__STRING": "'(error)'", 
+        "error_value_alt__STRING": "'e'", 
+        "unknown_value__STRING": "'(unknown)'",
+        "unknown_value_alt__STRING": "'u'"
+        }
+
+    ) -%}
 
 ---
+## Calling variables and using the namespace
 
 ## Variables and their usages
 All the following variables are __prefixed with *datavault4dbt.*__

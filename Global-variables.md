@@ -19,10 +19,7 @@ Datavault4Coalesce by Scalefree is highly customizable by using many global vari
         "ledts_alias": "LEDTS", 
         "snapshot_trigger_column": "IS_ACTIVE",
         "sdts_alias": "SDTS", 
-        "stg_alias": "STG", 
         "is_current_col_alias": "IS_CURRENT", 
-        "hash": "MD5", 
-        "hash_datatype": "STRING", 
         "hashkey_input_case_sensitive": "FALSE", 
         "hashdiff_input_case_sensitive": "TRUE",
         "copy_rsrc_ldts_input_columns": "false",  
@@ -31,9 +28,6 @@ Datavault4Coalesce by Scalefree is highly customizable by using many global vari
         "timestamp_format": "YYYY-MM-DDTHH24:MI:SS", 
         "default_unknown_rsrc": "SYSTEM", 
         "default_error_rsrc": "ERROR", 
-        "rsrc_default_dtype": "STRING", 
-        "stg_default_dtype": "STRING", 
-        "derived_columns_default_dtype": "STRING",
         "error_value__STRING": "'(error)'", 
         "error_value_alt__STRING": "'e'", 
         "unknown_value__STRING": "'(unknown)'",
@@ -86,11 +80,6 @@ So if you wan to call the variable ldts_alias you would use __*datavault4coalesc
 <td>The name of the column that shows the activation state of single snapshots. </td>
 </tr>
 <tr>
-<td>stg_alias</td>
-<td>Record Tracking Satellite</td>
-<td>The name of the column, that holds info about the staging model of each record. </td>
-</tr>
-<tr>
 <td>is_current_col_alias</td>
 <td>Version 1 Satellites</td>
 <td>The name of the column that indicates the current row per hashkey. </td>
@@ -107,16 +96,6 @@ So if you wan to call the variable ldts_alias you would use __*datavault4coalesc
 <th>Explanation</th>
 </tr>
 <tr>
-<td>hash</td>
-<td>Stage</td>
-<td>What hash algorithm should be used for generating hash values. MD5, SHA1 or SHA2. </td>
-</tr>
-<tr>
-<td>hash_datatype</td>
-<td>Stage</td>
-<td>The datatype that hash columns should have. Needs to fit the output of the used hash algorithm. </td>
-</tr>
-<tr>
 <td>hash_input_ case_sensititve</td>
 <td>Stage</td>
 <td>Whether the input for hashkey calculation should be case sensitive or not. </td>
@@ -125,22 +104,6 @@ So if you wan to call the variable ldts_alias you would use __*datavault4coalesc
 <td>hash_passthrough_ input_transformations</td>
 <td>Stage</td>
 <td>Whether the transformations of hash input columns should be applied in hash calculation or not. </td>
-</tr>
-</table>
-
-### Stage Configuration
-<table border="1" cellpadding = "5">
-
-<tr>
-<th>Name</th>
-<th>Usage</th>
-<th>Explanation</th>
-</tr>
-<tr>
-<td>copy_rsrc_ldts_ input_columns</td>
-<td>Stage</td>
-<td>Whether the columns that are used for ldts and rsrc should also be inside the stage, or not. If true, the stage would hold the ldts- & rsrc-alias columns, and the original columns. If false, only the aliased columns are kept. </td>
-</tr>
 </tr>
 </table>
 
@@ -178,21 +141,6 @@ So if you wan to call the variable ldts_alias you would use __*datavault4coalesc
 <td>The default error value for the record source column you want to use. </td>
 </tr>
 <tr>
-<td>rsrc_default_dtype</td>
-<td>Stage</td>
-<td>The default datatype that should be used for the two variables above. </td>
-</tr>
-<tr>
-<td>stg_default_dtype</td>
-<td>Record Tracking Satellite</td>
-<td>The default datatype for the 'stg_alias' column inside a record tracking satellite . </td>
-</tr>
-<tr>
-<td>derived_columns_ default_dtype</td>
-<td>Stage</td>
-<td>The default datatype for derived columns, if no other datatype can be detected automatically. </td>
-</tr>
-</table>
 
 ### Datatype specific default values
 For each datatype there is a default unknown and error value defined. Additionally, an alternative, usually much shorter value is defined. See the applied default values in the table below.

@@ -44,6 +44,7 @@ This node creates the snapshot table to control snapshot-based tables like PITs.
 The sdts is the snapshot date timestamp. It is the daily snapshot date and time beginning with the user set values in the config section. It ends on the given snapshot end date.
 </td>
 </tr>
+<tr>
 <td>FORCE_ACTIVE</td>
 <td>TRUE</td>
 <td>
@@ -56,12 +57,14 @@ The FORCE_ACTIVE column is a boolean, basically set as true, to individually joi
 <b><i>FIXME
 </td>
 </tr>
+<tr>
 <td>CAPTION</td>
 <td>CONCAT('Snapshot ', DATE("sdts"))</td>
 <td>
 The caption of the snapshot.
 </td>
 </tr>
+<tr>
 <td>IS_HOURLY</td>
 <td>CASE
 <br/>WHEN EXTRACT(MINUTE FROM "sdts") = 0 AND EXTRACT(SECOND FROM "sdts") = 0 THEN TRUE
@@ -70,6 +73,7 @@ The caption of the snapshot.
 In case the snapshot date timestamp is set to an full hour (hh:00:00) this value is set to 'TRUE'.
 </td>
 </tr>
+<tr>
 <td>IS_DAILY</td>
 <td>CASE
 <br/>WHEN EXTRACT(HOUR FROM "sdts") = 0 AND EXTRACT(MINUTE FROM "sdts") = 0 AND EXTRACT(SECOND FROM "sdts") = 0 THEN <br/>TRUE
@@ -78,6 +82,7 @@ In case the snapshot date timestamp is set to an full hour (hh:00:00) this value
 In case the snapshot date timestamp is set to exactly 12am (00:00:00) this value is set to 'TRUE'.
 </td>
 </tr>
+<tr>
 <td>IS_BEGINNING_OF_WEEK</td>
 <td>CASE
 <br/>WHEN EXTRACT(DAYOFWEEK FROM  "sdts") = 1 THEN TRUE
@@ -86,6 +91,7 @@ In case the snapshot date timestamp is set to exactly 12am (00:00:00) this value
 In case the day of snapshot date is the first day of the week this value is set to 'TRUE'.
 </td>
 </tr>
+<tr>
 <td>IS_BEGINNING_OF_MONTH</td>
 <td>CASE
 <br/>WHEN EXTRACT(DAY FROM "sdts") = 1 THEN TRUE
@@ -94,6 +100,7 @@ In case the day of snapshot date is the first day of the week this value is set 
 In case the day of snapshot date is the first day of the month this value is set to 'TRUE'.
 </td>
 </tr>
+<tr>
 <td>IS_BEGINNING_OF_QUARTER</td>
 <td>CASE
 <br/>WHEN EXTRACT(DAY FROM "sdts") = 1 AND EXTRACT(MONTH FROM "sdts") in (1, 4, 7, 10) THEN TRUE
@@ -102,6 +109,7 @@ In case the day of snapshot date is the first day of the month this value is set
 In case the day of snapshot date is the first day of the quarter (Months 1, 4, 7, 10) this value is set to 'TRUE'.
 </td>
 </tr>
+<tr>
 <td>IS_BEGINNING_OF_YEAR</td>
 <td>CASE
 <br/>WHEN EXTRACT(DAY FROM "sdts") = 1 AND EXTRACT(MONTH FROM "sdts") = 1 THEN TRUE

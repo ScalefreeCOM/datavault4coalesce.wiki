@@ -160,4 +160,4 @@ For each datatype there is a default unknown and error value defined. Additional
 <td>(unknown)</td>
 <td>u</td>
 </table>
-Those values are best changed by adding a global variable inside your dbt project, that is called following this pattern: `datavault4dbt.<error|unknown>_value_<(alt)>__<datatype>`. If you want to change the default alternative error value for datatype STRING, you would need to set the global variable `datavault4dbt.error_value_alt__STRING` to your desrired value.
+Those values are best changed by adding a config item to the datavault4coalesce namespace inside your coalesce project. This needs to be called following this pattern: `<error|unknown>_value_<(alt)>__<datatype>`. If you want to change the default alternative error value for datatype STRING, you would need to set the global variable `error_value_alt__STRING` to your desrired value.

@@ -26,7 +26,10 @@ With datavault4coalesce you will get a lot of awesome features, including:
 To use the node types efficiently, there are a few prerequisites you need to provide:
 - Coalesce Environment connected to a Snowflake Instance
 - Basic Data Vault Knowledge (If this is new to you, check the following [Article](https://www.scalefree.com/what-is-data-vault/))
-- Fix me! Wie kann man das Tool installieren?
+
+### Installation
+
+To have access to the Datavault4Coalesce node definitions, you have to write an email to support@coalesce.io and request that the package is added to your environment!
 
 
 ### Resources:

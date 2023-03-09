@@ -117,14 +117,14 @@ So if you wan to call the variable ldts_alias you would use __*datavault4coalesc
 <td>The datatype that hash columns should have. Needs to fit the output of the used hash algorithm. </td>
 </tr>
 <tr>
-<td>hashkey_input_ case_sensititve</td>
+<td>hash_input_ case_sensititve</td>
 <td>Stage</td>
-<td>Whether the input business keys for hashkey calculation should be case sensitive or not. </td>
+<td>Whether the input for hashkey calculation should be case sensitive or not. </td>
 </tr>
 <tr>
-<td>hashdiff_input_ case_sensititve</td>
+<td>hash_passthrough_ input_transformations</td>
 <td>Stage</td>
-<td>Whether the input descriptive attributes for hashdiff calculation should be case sensitive or not. </td>
+<td>Whether the transformations of hash input columns should be applied in hash calculation or not. </td>
 </tr>
 </table>
 

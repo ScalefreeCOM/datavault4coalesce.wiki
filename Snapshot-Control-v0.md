@@ -10,16 +10,19 @@ This node creates the snapshot table to control snapshot-based tables like PITs.
 <th>Config Type</th>
 <th>Explanation</th>
 </tr>
+<tr>
 <td>Snapshot Start Date</td>
 <td>textBox</td>
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a text box 'Snapshot Start Date (yyyy-mm-dd)'. A default value is set. The format has to be 'yyyy-mm-dd', any other format will definitely lead to an error. This defines the start date of the SNAPSHOT_v0 table, so the oldest date available later in snapshot-based tables.
 </td>
 </tr>
+<tr>
 <td>Snapshot End Date</td>
 <td>textBox</td>
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a text box 'Snapshot End Date (yyyy-mm-dd)'. A default value is set. The format has to be 'yyyy-mm-dd', any other format will definitely lead to an error. This defines the end date of the SNAPSHOT_v0 table, so the last date that is loaded into the table.
 </td>
 </tr>
+<tr>
 <td>Daily Snapshot Time</td>
 <td>textBox</td>
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a text box 'Daily Snapshot Time (hh:mm:ss)'. A default value is set. The format has to be 'hh:mm:ss', any other format will definitely lead to an error. This defines the daily snapshot time, as the values in the tables are timestamps.

@@ -33,6 +33,7 @@ To have access to the Datavault4Coalesce node definitions, you have to write an 
 
 ### Resources:
 - Learn more about coalesce [in the docs](https://docs.coalesce.io/docs)
+- Contact us via datavault4coalesce@scalefree.com
 - Check out the [Scalefree-Blog](https://www.scalefree.com/blog/)
 - Blog Articles:
    - [Datavault4Coalesce Announcement](https://www.scalefree.com/scalefree-newsletter/bring-your-data-vault-automation-to-the-next-level-with-datavault4coalesce/)

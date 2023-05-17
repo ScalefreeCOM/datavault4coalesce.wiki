@@ -1,4 +1,4 @@
-The "Datavault4Coalesce: Hub" node creates a link entity, connecting two or more entities, or an entity with itself.
+The "Datavault4Coalesce: Link" node creates a link entity, connecting two or more entities, or an entity with itself.
 
 
 

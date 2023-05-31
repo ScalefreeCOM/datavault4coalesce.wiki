@@ -1,5 +1,6 @@
 <h1 align=center>Welcome to datavault4coalesce</h1>
-<img src="https://user-images.githubusercontent.com/81677440/196627704-e230a88f-270a-44b2-a07d-dcd06694bd48.jpg" width = 80% align=center>
+
+<img width=80% alt="dataVault4coalesce_logo" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/81677440/6e6b129a-98cc-49b0-aaff-c6af2e6ef411" align=center>
 
 ***
 
@@ -29,6 +30,9 @@ To use the node types efficiently, there are a few prerequisites you need to pro
 ### Installation
 
 To have access to the Datavault4Coalesce node definitions, you have to write an email to support@coalesce.io and request that the package is added to your environment!
+
+
+<img src="https://user-images.githubusercontent.com/81677440/196627704-e230a88f-270a-44b2-a07d-dcd06694bd48.jpg" width = 40% align=center>
 
 
 ### Resources:

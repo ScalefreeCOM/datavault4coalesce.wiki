@@ -4,6 +4,7 @@ The "Datavault4Coalesce: Link" node creates a link entity, connecting two or mor
 
 
 ## User Configuration
+In the "Config" section on the right hand-side, expand section "Data Vault" to modify the following configurations for the node:
 <table style="border="1 cellpadding="5px">
 <tr>
 <th>Config Name</th>
@@ -13,7 +14,7 @@ The "Datavault4Coalesce: Link" node creates a link entity, connecting two or mor
 <tr>
 <td>Link Hashkey Column</td>
 <td>string</td>
-<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Link Hashkey Column'. Select the hashkey of this Link and bring it to the right side. 
+<td>Select the Link hashkey of this Link and bring it to the right side. 
 </td>
 </tr>
 </table>
@@ -80,53 +81,56 @@ In this example the Link 'NATION_REGION_L' is being created. The source table is
 
 <h2>Generated SQL Code of Example</h2>
 
-    CREATE OR REPLACE TABLE
-        "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L" (
-            "HK_NATION_REGION_L" STRING,
-            "HK_NATION_H" STRING,
-            "HK_REGION_H" STRING,
-            "LDTS" TIMESTAMP
-            COMMENT 'Search for existing column in source. Only in case that nothing is available, functions like GETDATE() should be used.',
-            "RSRC" STRING
-            COMMENT 'If available, replace with existing column from source.'
-        )
-        COMMENT = 'Nation data as defined by TPC-H'
-***
-
-    INSERT INTO
-    "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L"
-    WITH
-    incoming AS (
-        SELECT DISTINCT
-        "STG_NATION"."HK_NATION_REGION_L" AS "HK_NATION_REGION_L",
-        "STG_NATION"."HK_NATION_H" AS "HK_NATION_H",
-        "STG_NATION"."HK_REGION_H" AS "HK_REGION_H",
-        "STG_NATION"."LDTS" AS "LDTS",
-        "STG_NATION"."RSRC" AS "RSRC"
-        FROM
-        "COALESCE_WORKSHOP"."CORE"."STG_NATION" "STG_NATION"
-    ),
-    new_records AS (
-        SELECT
-        "SRC".*
-        FROM
-        incoming "SRC"
-        WHERE
-        NOT EXISTS (
-            SELECT
-            1
-            FROM
-            "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L" "TGT"
-            WHERE
-            "SRC"."HK_NATION_REGION_L" = "TGT"."HK_NATION_REGION_L"
-        ) QUALIFY ROW_NUMBER() OVER (
-            PARTITION BY
-            "HK_NATION_REGION_L"
-            ORDER BY
-            "LDTS"
-        ) = 1
+```sql
+CREATE OR REPLACE TABLE
+    "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L" (
+        "HK_NATION_REGION_L" STRING,
+        "HK_NATION_H" STRING,
+        "HK_REGION_H" STRING,
+        "LDTS" TIMESTAMP
+        COMMENT 'Search for existing column in source. Only in case that nothing is available, functions like GETDATE() should be used.',
+        "RSRC" STRING
+        COMMENT 'If available, replace with existing column from source.'
     )
-    SELECT
-    *
+    COMMENT = 'Nation data as defined by TPC-H'
+```
+***
+```sql
+INSERT INTO
+"COALESCE_WORKSHOP"."CORE"."NATION_REGION_L"
+WITH
+incoming AS (
+    SELECT DISTINCT
+    "STG_NATION"."HK_NATION_REGION_L" AS "HK_NATION_REGION_L",
+    "STG_NATION"."HK_NATION_H" AS "HK_NATION_H",
+    "STG_NATION"."HK_REGION_H" AS "HK_REGION_H",
+    "STG_NATION"."LDTS" AS "LDTS",
+    "STG_NATION"."RSRC" AS "RSRC"
     FROM
-    new_records
+    "COALESCE_WORKSHOP"."CORE"."STG_NATION" "STG_NATION"
+),
+new_records AS (
+    SELECT
+    "SRC".*
+    FROM
+    incoming "SRC"
+    WHERE
+    NOT EXISTS (
+        SELECT
+        1
+        FROM
+        "COALESCE_WORKSHOP"."CORE"."NATION_REGION_L" "TGT"
+        WHERE
+        "SRC"."HK_NATION_REGION_L" = "TGT"."HK_NATION_REGION_L"
+    ) QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY
+        "HK_NATION_REGION_L"
+        ORDER BY
+        "LDTS"
+    ) = 1
+)
+SELECT
+*
+FROM
+new_records
+```

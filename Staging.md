@@ -13,13 +13,13 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 <tr>
 <td>Hash Key Columns</td>
 <td>Multi-Column Selector</td>
-<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a Multi-Column Selector 'Hash Key Columns'. Select each column that is a Hash Key for a specific Data Vault 2.0 entity. Do not select Hash Difference Columns.
+<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a Multi-Column Selector 'Hash Key Columns'. Select each column that is a Hash Key for a specific Data Vault 2.0 entity. Do not select Hash Difference Columns. This section is only needed when multi-active data is processed. This is because in that case the calculation of the hash keys differ.
 </td>
 </tr>
 <tr>
 <td>Hash Difference Columns</td>
 <td>Multi-Column Selector</td>
-<td> Extend the Config tab 'Data Vault' and you get a Multi-Column Selector 'Hash Difference Columns'. Select each column that is a Hash Difference for a specific Data Vault 2.0 entity. Do not select regular Hash Key Columns.
+<td> Extend the Config tab 'Data Vault' and you get a Multi-Column Selector 'Hash Difference Columns'. Select each column that is a Hash Difference for a specific Data Vault 2.0 entity. Do not select regular Hash Key Columns. This section is only needed when multi-active data is processed. This is because in that case the calculation of the hash keys differ.
 </td>
 </tr>
 <tr>

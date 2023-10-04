@@ -31,7 +31,19 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 <tr>
 <td>Contains Multi-active Data</td>
 <td>Toggle</td>
-<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a toggle button 'Generate Ghost Records'. If this is enabled (default = true) the Ghost Records will be created whith the node.
+<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a toggle button 'Contains Multi-active Data'. If this is enabled the tab for handling multi-active data will show up. Additionally the config for 'Hash Key Columns' and 'Hash Difference Columns' will appear.
+</td>
+</tr>
+<tr>
+<td>Multi-active Key column</td>
+<td>Multi-Column Selector</td>
+<td> In the Config section on the right there is a tab called 'Multi-Activity Config'. It is only enabled, when when the Toggle 'Contains Mult-active Data' is set to 'True'. Extend this and you get a toggle button 'Contains Multi-active Data'. Select each column that is a Multi-active Key.
+</td>
+</tr>
+<tr>
+<td>Main Hash Key column</td>
+<td>Single-Column Selector</td>
+<td> In the Config section on the right there is a tab called 'Multi-Activity Config'. It is only enabled, when when the Toggle 'Contains Mult-active Data' is set to 'True'. Extend this and you get a toggle button 'Contains Multi-active Data'. Select the single Main Hash Key Column.
 </td>
 </tr>
 
@@ -66,6 +78,7 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 <h1>Example 1</h1>
 <img width=75% alt="Node Graph" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/110449204/d7d14ec0-429f-4f8c-b06a-d498d47c6ef4">
 <img width=75% alt="Node STG_NATION_WIKI" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/110449204/c7fb934e-43e5-4a73-978a-d604594b1ba4">
+<img width=75% alt="Multi-active Config" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/110449204/9c424e2e-be2c-4b0f-aa48-7193e0f6f887">
 <h2>Description:</h2>
 
 * <b>Source:</b> The source table that you want to use for this stage is 'ORDERS'.
@@ -76,13 +89,13 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 
 * <b>hashed_columns:</b>
 
-    * <i>HK_NATION_H:</i> A hashkey called 'HK_NATION_H' is defined, that is calculated out of the business key 'N_NATIONKEY'.
+    * <i>HK_ORDERS_H:</i> A hashkey called 'HK_ORDERS_H' is defined, that is calculated out of the business key 'O_ORDERKEY'.
    
-    * <i>HK_REGION_H:</i> A hashkey called 'HK_REGION_H' is defined, that is calculated out of the business key 'N_REGIONKEY'.
+    * <i>HK_CUSTOMER_H:</i> A hashkey called 'HK_CUSTOMER_H' is defined, that is calculated out of the business key 'O_CUSTKEY'.
 
-    * <i>HD_NATION_N_S:</i> A hashdiff called 'HD_NATION_N_S' is calculated out of the descriptive attributes 'N_NAME' and 'N_COMMENT'.
+    * <i>HD_ORDERS_S:</i> A hashdiff called 'HD_ORDERS_S' is calculated out of the descriptive attributes of the source table 'ORDERS'.
    
-    * <i>HK_NATION_REGION_L:</i> A hashkey of a Link called 'HK_NATION_REGION_L' is defined, that is calculated out of the business keys 'N_NATIONKEY' and 'N_REGIONKEY'.
+    * <i>HK_ORDERS_CUSTOMER_L:</i> A hashkey of a Link called 'HK_ORDERS_CUSTOMER_L' is defined, that is calculated out of the business keys 'O_ORDERKEY' and 'O_CUSTKEY'.
 
 ***
 

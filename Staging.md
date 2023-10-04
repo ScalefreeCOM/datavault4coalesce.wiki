@@ -42,7 +42,7 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 </tr>
 <tr>
 <td>Main Hash Key column</td>
-<td>Single-Column Selector</td>
+<td>columnDropdownSelector</td>
 <td> In the Config section on the right there is a tab called 'Multi-Activity Config'. It is only enabled, when when the Toggle 'Contains Mult-active Data' is set to 'True'. Extend this and you get a toggle button 'Contains Multi-active Data'. Select the single Main Hash Key Column.
 </td>
 </tr>

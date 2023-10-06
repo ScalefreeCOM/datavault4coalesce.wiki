@@ -22,12 +22,7 @@ The "Datavault4Coalesce: Non-Historized Link" node creates a non-historized link
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a toggle 'Source is Single Batch?'. Activate this if your source data always only hold one load_date. By activating this toggle, a QUALIFY() statement is disabled, which will then increase the loading performance. But activate only, when you can ensure your data holds only one load date!
 </td>
 </tr>
-<tr>
-<td>Disable High-Water-Mark?</td>
-<td>Boolean</td>
-<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a toggle 'Disable High-Water-Mark (HWM)?'. By default, a HWM is applied in the loading script. This reduces the selected source data to only rows, where the load date is newer than the maximum load date inside the existing NH-Link. See below for more details!
-</td>
-</tr>
+
 </table>
 
 ## System Columns
@@ -92,21 +87,11 @@ This is how your Stage Node should look like (not all columns are shown):
   * Select the hashkey of this Link, *HK_LINEITEM_L*.
 <br/><br/>
 
-<img width="668" alt="Link_neu_example_4" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/81677440/12c2b189-4049-4b46-9d2c-344235399476">
+<img width="668" alt="Link_neu_example_4" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/81677440/f88eef1a-061b-4ef9-a703-7c189342f6cb">
 
 <br/><br/>
 * Create and run the node 
 <br/><br/>
-
-***
-<h3>Disabling High-Water Mark</h3>
-
-The High-Water Mark can be disabled safely, but typically would decrease the performance again. 
-
-We recommend to **try a bit what works best in your environment**. You basically have three options: 
-- **Keep HWM activated**, nothing needs to be done, the HWM is activated automatically. 
-- **Disable the HWM entirely**: Set the toggle to true. This might reduce the performance. But maybe your stage layer already only includes the newest data. Then disabling might improve the performance.
-- **Move the HWM to a previous layer**: First, you apply the previous step to disable the HWM in the NH Link. Then you implement some kind of mechanism in previous Nodes to ensure that only records newer than what you already processed are available there. This could be especially effective when combining with different materializations of these previous layers.
 
 
 ***

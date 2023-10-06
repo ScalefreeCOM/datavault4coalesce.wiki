@@ -22,6 +22,12 @@ This node creates the standard satellite version 0. It contains the descriptive 
 <td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashdiff Column'. Select the hashdiff of this satellite and bring it to the right side.
 </td>
 </tr>
+<tr>
+<td>Disable High-Water-Mark?</td>
+<td>Boolean</td>
+<td>By default, a HWM is applied in the loading script. This reduces the selected source data to only rows, where the load date is newer than the maximum load date inside the existing Satellite. See below for more details!
+</td>
+</tr>
 </table>
 
 ***
@@ -66,6 +72,16 @@ In this example we got a standard satellite v0 with non privacy data. The source
 
 * Create and run the node
 <br/><br/>
+
+***
+<h3>Disabling High-Water Mark</h3>
+
+The High-Water Mark can be disabled safely, but typically would decrease the performance again. 
+
+We recommend to **try a bit what works best in your environment**. You basically have three options: 
+- **Keep HWM activated**, nothing needs to be done, the HWM is activated automatically. 
+- **Disable the HWM entirely**: Set the toggle to true. This might reduce the performance. But maybe your stage layer already only includes the newest data. Then disabling might improve the performance.
+- **Move the HWM to a previous layer**: First, you apply the previous step to disable the HWM in the Satellite v0. Then you implement some kind of mechanism in previous Nodes to ensure that only records newer than what you already processed are available there. This could be especially effective when combining with different materializations of these previous layers.
 
 ***
 

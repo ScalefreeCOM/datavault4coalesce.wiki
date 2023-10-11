@@ -4,10 +4,16 @@
 ### "Hubs":Hubs
 ### Links
 #### "Standard Link":Standard-Link
+#### "Non-Hisorized Link":Non-Historized-Link
 ### Satellites
 #### Standard Satellite
 ##### "Standard Satellite v0":Standard-Satellite-v0
 ##### "Standard Satellite v1":Standard-Satellite-v1
+#### Multi-Active Satellite
+##### "Multi-Active Satellite v0":Multi-active-Satellite-v0
+##### "Multi-Active Satellite v1":Multi-active-Satellite-v1
+#### "Non-Historized Satellite":Non-Historized-Satellite
+#### "Record-Tracking Satellite":Record-Tracking-Satellite
 ### Business Vault
 #### "PIT":PIT
 #### Snapshot Control

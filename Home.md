@@ -12,6 +12,8 @@ The documentation can be found by clicking the links in the sidebar on the right
 ### Included node types
 - Staging Area 
 - Hubs, Links & Satellites 
+- Non-Historized Links & Satellites
+- Multi-Active Satellites
 - PIT Tables
 - Snapshot Control
 

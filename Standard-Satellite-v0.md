@@ -4,6 +4,8 @@ This node creates the standard satellite version 0. It contains the descriptive 
 
 ## User Configuration
 
+In the "Config" section on the right hand-side, expand section "Data Vault" to modify the following configurations for the node:
+
 <table style="border="1 cellpadding="5px">
 <tr>
 <th>Config Name</th>
@@ -12,14 +14,14 @@ This node creates the standard satellite version 0. It contains the descriptive 
 </tr>
 <tr>
 <td>Hashkey Column</td>
-<td>columnSelector</td>
-<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashkey Column'. Select the hashkey of this satellite and bring it to the right side.
+<td>columnDropdownSelector</td>
+<td>Select the parent hashkey of the satellite from the drop-down menu.
 </td>
 </tr>
 <tr>
 <td>Hashdiff Column</td>
 <td>columnSelector</td>
-<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hashdiff Column'. Select the hashdiff of this satellite and bring it to the right side.
+<td>Select the hashdiff of this satellite and bring it to the right side.
 </td>
 </tr>
 <tr>
@@ -87,6 +89,7 @@ We recommend to **try a bit what works best in your environment**. You basically
 
 <h2>Generated SQL Code of Example</h2>
 
+```sql
       CREATE OR REPLACE TABLE
         "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_N0_S" (
           "HK_CUSTOMER_H" STRING,
@@ -100,9 +103,9 @@ We recommend to **try a bit what works best in your environment**. You basically
           "C_COMMENT" VARCHAR (117)
         )
       COMMENT = 'Customer data as defined by TPC-H'
-
+```
 ***
-
+```sql
       INSERT INTO
         "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_N0_S"
       WITH
@@ -166,3 +169,4 @@ We recommend to **try a bit what works best in your environment**. You basically
             AND deduplicated_numbered_source.HD_CUSTOMER_N_S = latest_entries_in_sat."HD_CUSTOMER_N_S"
             AND deduplicated_numbered_source.rn = 1
         )
+```

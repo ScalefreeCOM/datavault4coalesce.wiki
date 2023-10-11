@@ -3,7 +3,7 @@ The "Datavault by Scalefree: Hub" node creates a Hub entity based on one or more
 ***
 
 ## User Configuration
-
+In the "Config" section on the right hand-side, expand section "Data Vault" to modify the following configurations for the node:
 <table style="border="1 cellpadding="5px">
 <tr>
 <th>Config Name</th>
@@ -12,8 +12,8 @@ The "Datavault by Scalefree: Hub" node creates a Hub entity based on one or more
 </tr>
 
 <td>Hub Hashkey Column</td>
-<td>columnSelector</td>
-<td>In the Config section on the right there is a tab called 'Data Vault'. Expand this and you get a column selector list 'Hub Hashkey Column'. Select the hashkey of this hub and bring it to the right side.
+<td>columnDropdownSelector</td>
+<td>Select the hashkey column of this hub from the drop-down menu.
 </td>
 </tr>
 </table>
@@ -84,92 +84,98 @@ In this example we got a multi source Hub. The source tables are 'STG_CUSTOMER_W
 ***
 
 <h2>Generated SQL Code of Example 2</h2>
+<h3>Create script</h3>
 
-      CREATE OR REPLACE TABLE
-        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" (
-          "HK_CUSTOMER_H" STRING,
-          "C_CUSTKEY" NUMBER (38, 0) NOT NULL,
-          "LDTS" TIMESTAMP
-          COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
-          "RSRC" STRING
-          COMMENT 'The Record Source (RSRC) describes the source of this data.'
-        )
-      COMMENT = 'Customer data as defined by TPC-H'
-
-***
-
-      INSERT INTO
-        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H"
-      WITH
-        incoming AS (
-          SELECT DISTINCT
-            "STG_CUSTOMER_WIKI"."HK_CUSTOMER_H" AS "HK_CUSTOMER_H",
-            "STG_CUSTOMER_WIKI"."C_CUSTKEY" AS "C_CUSTKEY",
-            "STG_CUSTOMER_WIKI"."LDTS" AS "LDTS",
-            "STG_CUSTOMER_WIKI"."RSRC" AS "RSRC"
-          FROM
-            "COALESCE_WORKSHOP"."CORE"."STG_CUSTOMER_WIKI" "STG_CUSTOMER_WIKI"
-        ),
-        new_records AS (
-          SELECT
-            "SRC".*
-          FROM
-            incoming "SRC"
-          WHERE
-            NOT EXISTS (
-              SELECT
-                1
-              FROM
-                "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" "TGT"
-              WHERE
-                "SRC"."HK_CUSTOMER_H" = "TGT"."HK_CUSTOMER_H"
-            ) QUALIFY ROW_NUMBER() OVER (
-              PARTITION BY
-                "HK_CUSTOMER_H"
-              ORDER BY
-                "LDTS"
-            ) = 1
-        )
-      SELECT
-        *
-      FROM
-        new_records
+```sql
+  CREATE OR REPLACE TABLE
+    "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" (
+      "HK_CUSTOMER_H" STRING,
+      "C_CUSTKEY" NUMBER (38, 0) NOT NULL,
+      "LDTS" TIMESTAMP
+      COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
+      "RSRC" STRING
+      COMMENT 'The Record Source (RSRC) describes the source of this data.'
+    )
+  COMMENT = 'Customer data as defined by TPC-H'
+```
 
 ***
+<h3>Run script</h3>
 
-      INSERT INTO
-        "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H"
-      WITH
-        incoming AS (
-          SELECT DISTINCT
-            "STG_ORDERS_WIKI"."HK_CUSTOMER_H" AS "HK_CUSTOMER_H",
-            "STG_ORDERS_WIKI"."O_CUSTKEY" AS "C_CUSTKEY",
-            "STG_ORDERS_WIKI"."LDTS" AS "LDTS",
-            "STG_ORDERS_WIKI"."RSRC" AS "RSRC"
-          FROM
-            "COALESCE_WORKSHOP"."CORE"."STG_ORDERS_WIKI" "STG_ORDERS_WIKI"
-        ),
-        new_records AS (
-          SELECT
-            "SRC".*
-          FROM
-            incoming "SRC"
-          WHERE
-            NOT EXISTS (
-              SELECT
-                1
-              FROM
-                "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" "TGT"
-              WHERE
-                "SRC"."HK_CUSTOMER_H" = "TGT"."HK_CUSTOMER_H"
-            ) QUALIFY ROW_NUMBER() OVER (
-              PARTITION BY
-                "HK_CUSTOMER_H"
-              ORDER BY
-                "LDTS"
-            ) = 1
-        )
-      SELECT
-        *
+```sql
+  INSERT INTO
+    "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H"
+  WITH
+    incoming AS (
+      SELECT DISTINCT
+        "STG_CUSTOMER_WIKI"."HK_CUSTOMER_H" AS "HK_CUSTOMER_H",
+        "STG_CUSTOMER_WIKI"."C_CUSTKEY" AS "C_CUSTKEY",
+        "STG_CUSTOMER_WIKI"."LDTS" AS "LDTS",Hi
+        "STG_CUSTOMER_WIKI"."RSRC" AS "RSRC"
       FROM
-        new_records
+        "COALESCE_WORKSHOP"."CORE"."STG_CUSTOMER_WIKI" "STG_CUSTOMER_WIKI"
+    ),
+    new_records AS (
+      SELECT
+        "SRC".*
+      FROM
+        incoming "SRC"
+      WHERE
+        NOT EXISTS (
+          SELECT
+            1
+          FROM
+            "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" "TGT"
+          WHERE
+            "SRC"."HK_CUSTOMER_H" = "TGT"."HK_CUSTOMER_H" 
+        ) QUALIFY ROW_NUMBER() OVER (
+          PARTITION BY
+            "HK_CUSTOMER_H"
+          ORDER BY
+            "LDTS"
+        ) = 1
+    )
+  SELECT
+    *
+  FROM
+    new_records
+```
+***
+```sql
+  INSERT INTO
+    "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H"
+  WITH
+    incoming AS (
+      SELECT DISTINCT
+        "STG_ORDERS_WIKI"."HK_CUSTOMER_H" AS "HK_CUSTOMER_H",
+        "STG_ORDERS_WIKI"."O_CUSTKEY" AS "C_CUSTKEY",
+        "STG_ORDERS_WIKI"."LDTS" AS "LDTS",
+        "STG_ORDERS_WIKI"."RSRC" AS "RSRC"
+      FROM
+        "COALESCE_WORKSHOP"."CORE"."STG_ORDERS_WIKI" "STG_ORDERS_WIKI"
+    ),
+    new_records AS (
+      SELECT
+        "SRC".*
+      FROM
+        incoming "SRC"
+      WHERE
+        NOT EXISTS (
+          SELECT
+            1
+          FROM
+            "COALESCE_WORKSHOP"."CORE"."CUSTOMER_WIKI_H" "TGT"
+          WHERE
+            "SRC"."HK_CUSTOMER_H" = "TGT"."HK_CUSTOMER_H"
+        ) QUALIFY ROW_NUMBER() OVER (
+          PARTITION BY
+            "HK_CUSTOMER_H"
+          ORDER BY
+            "LDTS"
+        ) = 1
+    )
+  SELECT
+    *
+  FROM
+    new_records
+```

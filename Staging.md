@@ -11,9 +11,39 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 <th>Explanation</th>
 </tr>
 <tr>
+<td>Hash Key Columns</td>
+<td>Multi-Column Selector</td>
+<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a Multi-Column Selector 'Hash Key Columns'. Select each column that is a Hash Key for a specific Data Vault 2.0 entity. Do not select Hash Difference Columns. This section is only needed when multi-active data is processed. This is because in that case the calculation of the hash keys differ.
+</td>
+</tr>
+<tr>
+<td>Hash Difference Columns</td>
+<td>Multi-Column Selector</td>
+<td> Extend the Config tab 'Data Vault' and you get a Multi-Column Selector 'Hash Difference Columns'. Select each column that is a Hash Difference for a specific Data Vault 2.0 entity. Do not select regular Hash Key Columns. This section is only needed when multi-active data is processed. This is because in that case the calculation of the hash keys differ.
+</td>
+</tr>
+<tr>
 <td>Ghost Records</td>
 <td>Toggle</td>
 <td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a toggle button 'Generate Ghost Records'. If this is enabled (default = true) the Ghost Records will be created whith the node.
+</td>
+</tr>
+<tr>
+<td>Contains Multi-active Data</td>
+<td>Toggle</td>
+<td> In the Config section on the right there is a tab called 'Data Vault'. Extend this and you get a toggle button 'Contains Multi-active Data'. If this is enabled the tab for handling multi-active data will show up. Additionally the config for 'Hash Key Columns' and 'Hash Difference Columns' will appear.
+</td>
+</tr>
+<tr>
+<td>Multi-active Key column</td>
+<td>Multi-Column Selector</td>
+<td> In the Config section on the right there is a tab called 'Multi-Activity Config'. It is only enabled, when when the Toggle 'Contains Mult-active Data' is set to 'True'. Extend this and you get a toggle button 'Contains Multi-active Data'. Select each column that is a Multi-active Key.
+</td>
+</tr>
+<tr>
+<td>Main Hash Key column</td>
+<td>columnDropdownSelector</td>
+<td> In the Config section on the right there is a tab called 'Multi-Activity Config'. It is only enabled, when when the Toggle 'Contains Mult-active Data' is set to 'True'. Extend this and you get a toggle button 'Contains Multi-active Data'. Select the single Main Hash Key Column.
 </td>
 </tr>
 
@@ -46,11 +76,12 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 
 ***
 <h1>Example 1</h1>
-<img width=75% alt="Node Graph" src="https://user-images.githubusercontent.com/110449204/223377379-cf18fc2a-7931-41f3-b80d-b85ee9c99da3.png">
-<img width=75% alt="Node STG_NATION_WIKI" src="https://user-images.githubusercontent.com/110449204/223377383-a722adef-23fc-479e-aa75-98a2605fd253.png">
+<img width=75% alt="Node Graph" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/110449204/d7d14ec0-429f-4f8c-b06a-d498d47c6ef4">
+<img width=75% alt="Node STG_NATION_WIKI" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/110449204/c7fb934e-43e5-4a73-978a-d604594b1ba4">
+<img width=75% alt="Multi-active Config" src="https://github.com/ScalefreeCOM/datavault4coalesce/assets/110449204/9c424e2e-be2c-4b0f-aa48-7193e0f6f887">
 <h2>Description:</h2>
 
-* <b>Source:</b> The source table that you want to use for this stage is available as another with the name 'NATION', the single columns can be used with the prefix 'NATION.' and the column name.
+* <b>Source:</b> The source table that you want to use for this stage is 'ORDERS'.
 
 * <b>LDTS:</b> The LDTS is a system genereted column. The value is set in the 'Transform' field, in this example with the SQL expression 'SYSDATE()'.
 
@@ -58,205 +89,454 @@ The 'Datavault by Scalefree: Stage' node creates the staging layer for the Data 
 
 * <b>hashed_columns:</b>
 
-    * <i>HK_NATION_H:</i> A hashkey called 'HK_NATION_H' is defined, that is calculated out of the business key 'N_NATIONKEY'.
-   
-    * <i>HK_REGION_H:</i> A hashkey called 'HK_REGION_H' is defined, that is calculated out of the business key 'N_REGIONKEY'.
-
-    * <i>HD_NATION_N_S:</i> A hashdiff called 'HD_NATION_N_S' is calculated out of the descriptive attributes 'N_NAME' and 'N_COMMENT'.
-   
-    * <i>HK_NATION_REGION_L:</i> A hashkey of a Link called 'HK_NATION_REGION_L' is defined, that is calculated out of the business keys 'N_NATIONKEY' and 'N_REGIONKEY'.
-
-***
-
-<h2>Generated SQL Code of Example 1</h2>
-
-        CREATE OR REPLACE VIEW
-        "COALESCE_WORKSHOP"."CORE"."STG_NATION_WIKI" (
-            "N_NATIONKEY",
-            "N_NAME",
-            "N_REGIONKEY",
-            "N_COMMENT",
-            "LDTS"
-            COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
-            "RSRC"
-            COMMENT 'The Record Source (RSRC) describes the source of this data.',
-            "HK_NATION_H",
-            "HK_REGION_H",
-            "HD_NATION_N_S",
-            "HK_NATION_REGION_L"
-        )
-        COMMENT = 'Nation data as defined by TPC-H' AS
-        SELECT
-        "NATION"."N_NATIONKEY" AS "N_NATIONKEY",
-        "NATION"."N_NAME" AS "N_NAME",
-        "NATION"."N_REGIONKEY" AS "N_REGIONKEY",
-        "NATION"."N_COMMENT" AS "N_COMMENT",
-        GETDATE () AS "LDTS",
-        '"SNOWFLAKE_SAMPLE_DATA"."TPCH_SF1"."NATION"' AS "RSRC",
-        CAST(
-            SHA1(
-            NVL(CAST("NATION"."N_NATIONKEY" AS VARCHAR), 'null')
-            ) AS STRING
-        ) AS "HK_NATION_H",
-        CAST(
-            SHA1(
-            NVL(CAST("NATION"."N_REGIONKEY" AS VARCHAR), 'null')
-            ) AS STRING
-        ) AS "HK_REGION_H",
-        CAST(
-            SHA1(
-            NVL(CAST("NATION"."N_NAME" AS VARCHAR), 'null') || '||' || NVL(CAST("NATION"."N_COMMENT" AS VARCHAR), 'null')
-            ) AS STRING
-        ) AS "HD_NATION_N_S",
-        CAST(
-            SHA1(
-            NVL(CAST("NATION"."N_NATIONKEY" AS VARCHAR), 'null') || '||' || NVL(CAST("NATION"."N_REGIONKEY" AS VARCHAR), 'null')
-            ) AS STRING
-        ) AS "HK_NATION_REGION_L"
-        FROM
-        "SNOWFLAKE_SAMPLE_DATA"."TPCH_SF1"."NATION" "NATION"
-        UNION ALL
-        SELECT
-        0 AS N_NATIONKEY,
-        '(unknown)' AS N_NAME,
-        0 AS N_REGIONKEY,
-        '(unknown)' AS N_COMMENT,
-        TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS') AS LDTS,
-        '(unknown)' AS RSRC,
-        '00000000000000000000000000000000' as HK_NATION_H,
-        '00000000000000000000000000000000' as HK_REGION_H,
-        '00000000000000000000000000000000' as HD_NATION_N_S,
-        '00000000000000000000000000000000' as HK_NATION_REGION_L
-        UNION ALL
-        SELECT
-        -1 AS N_NATIONKEY,
-        '(error)' AS N_NAME,
-        -1 AS N_REGIONKEY,
-        '(error)' AS N_COMMENT,
-        TO_TIMESTAMP('8888-12-31T23:59:59', 'YYYY-MM-DDTHH24:MI:SS') AS LDTS,
-        '(error)' AS RSRC,
-        'ffffffffffffffffffffffffffffffff' as HK_NATION_H,
-        'ffffffffffffffffffffffffffffffff' as HK_REGION_H,
-        'ffffffffffffffffffffffffffffffff' as HD_NATION_N_S,
-        'ffffffffffffffffffffffffffffffff' as HK_NATION_REGION_L
-
-***
-<h1>Example 2</h1>
-<img width=75% alt="Node STG_ORDERS_WIKI" src="https://user-images.githubusercontent.com/110449204/223382221-7cfb592b-106c-4ad8-9980-0a2fc3c04955.png">
-<h2>Description:</h2>
-
-* <b>Source:</b> The source table that you want to use for this stage is available as another with the name 'ORDERS', the single columns can be used with the prefix 'ORDERS.' and the column name.
-
-* <b>LDTS:</b> The LDTS is a system genereted column. The value is set in the 'Transform' field, in this example with the SQL expression 'GETDATE()'.
-
-* <b>RSRC:</b> The RSRC is a system genereted column. The value is set in the 'Transform' field, in this example with the Jinja Expression '{{recordsource()}}' which refers to th source table.
-
-* <b>hashed_columns:</b>
-   
     * <i>HK_ORDERS_H:</i> A hashkey called 'HK_ORDERS_H' is defined, that is calculated out of the business key 'O_ORDERKEY'.
-
+   
     * <i>HK_CUSTOMER_H:</i> A hashkey called 'HK_CUSTOMER_H' is defined, that is calculated out of the business key 'O_CUSTKEY'.
 
-    * <i>HD_ORDERS_N_S:</i> A hashdiff called 'HD_ORDERS_N_S' is calculated out of the non privacy declared descriptive attributes 'O_ORDERSTATUS', 'O_TOTALPRICE', O_OR'DERDATE, 'O_ORDERPRIORITY', 'O_CLERK', 'O_SHIPPRIORITY' and 'O_COMMENT'.
+    * <i>HD_ORDERS_S:</i> A hashdiff called 'HD_ORDERS_S' is calculated out of the descriptive attributes of the source table 'ORDERS'.
    
     * <i>HK_ORDERS_CUSTOMER_L:</i> A hashkey of a Link called 'HK_ORDERS_CUSTOMER_L' is defined, that is calculated out of the business keys 'O_ORDERKEY' and 'O_CUSTKEY'.
 
 ***
 
-<h2>Generated SQL Code of Example 2</h2>
+<h2>Generated SQL Code of Example 1</h2>
 
-        CREATE OR REPLACE VIEW
-        "COALESCE_WORKSHOP"."CORE"."STG_ORDERS_WIKI" (
-            "O_ORDERKEY",
-            "O_CUSTKEY",
-            "O_ORDERSTATUS",
-            "O_TOTALPRICE",
-            "O_ORDERDATE",
-            "O_ORDERPRIORITY",
-            "O_CLERK",
-            "O_SHIPPRIORITY",
-            "O_COMMENT",
-            "LDTS"
-            COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
-            "RSRC"
-            COMMENT 'The Record Source (RSRC) describes the source of this data.',
-            "HK_ORDERS_H",
-            "HK_CUSTOMER_H",
-            "HD_ORDERS_N_S",
-            "HK_ORDERS_CUSTOMER_L"
+    EXPLAIN USING text
+    CREATE OR REPLACE VIEW
+    "COALESCE_WORKSHOP"."CORE"."DVSTG_ORDERS" (
+        "O_ORDERKEY",
+        "O_CUSTKEY",
+        "O_ORDERSTATUS",
+        "O_TOTALPRICE",
+        "O_ORDERDATE",
+        "O_ORDERPRIORITY",
+        "O_CLERK",
+        "O_SHIPPRIORITY",
+        "O_COMMENT",
+        "LDTS"
+        COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
+        "RSRC"
+        COMMENT 'The Record Source (RSRC) describes the source of this data.',
+        "HK_ORDERS_H",
+        "HK_CUSTOMER_H",
+        "HK_ORDERS_CUSTOMER_L",
+        "HD_ORDERS_S"
+    )
+    COMMENT = 'Orders data as defined by TPC-H' AS
+    SELECT
+    "ORDERS"."O_ORDERKEY" AS "O_ORDERKEY",
+    "ORDERS"."O_CUSTKEY" AS "O_CUSTKEY",
+    "ORDERS"."O_ORDERSTATUS" AS "O_ORDERSTATUS",
+    "ORDERS"."O_TOTALPRICE" AS "O_TOTALPRICE",
+    "ORDERS"."O_ORDERDATE" AS "O_ORDERDATE",
+    "ORDERS"."O_ORDERPRIORITY" AS "O_ORDERPRIORITY",
+    "ORDERS"."O_CLERK" AS "O_CLERK",
+    "ORDERS"."O_SHIPPRIORITY" AS "O_SHIPPRIORITY",
+    "ORDERS"."O_COMMENT" AS "O_COMMENT",
+    SYSDATE() AS "LDTS",
+    '"SNOWFLAKE_SAMPLE_DATA"."TPCH_SF1"."ORDERS"' AS "RSRC",
+    IFNULL(
+        SHA1(
+        NULLIF(
+            CAST(
+            REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                    REGEXP_REPLACE(
+                    UPPER(
+                        CONCAT(
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_ORDERKEY" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        )
+                        )
+                    ),
+                    '\n',
+                    ''
+                    ),
+                    '\t',
+                    ''
+                ),
+                '\v',
+                ''
+                ),
+                '\r',
+                ''
+            ) AS STRING
+            ),
+            '^^'
         )
-        COMMENT = 'Orders data as defined by TPC-H' AS
-        SELECT
-        "ORDERS"."O_ORDERKEY" AS "O_ORDERKEY",
-        "ORDERS"."O_CUSTKEY" AS "O_CUSTKEY",
-        "ORDERS"."O_ORDERSTATUS" AS "O_ORDERSTATUS",
-        "ORDERS"."O_TOTALPRICE" AS "O_TOTALPRICE",
-        "ORDERS"."O_ORDERDATE" AS "O_ORDERDATE",
-        "ORDERS"."O_ORDERPRIORITY" AS "O_ORDERPRIORITY",
-        "ORDERS"."O_CLERK" AS "O_CLERK",
-        "ORDERS"."O_SHIPPRIORITY" AS "O_SHIPPRIORITY",
-        "ORDERS"."O_COMMENT" AS "O_COMMENT",
-        SYSDATE() AS "LDTS",
-        '"SNOWFLAKE_SAMPLE_DATA"."TPCH_SF1"."ORDERS"' AS "RSRC",
-        CAST(
-            SHA1(
-            NVL(CAST("ORDERS"."O_ORDERKEY" AS VARCHAR), 'null')
+        ),
+        '0000000000000000000000000000000000000000'
+    ) AS "HK_ORDERS_H",
+    IFNULL(
+        SHA1(
+        NULLIF(
+            CAST(
+            REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                    REGEXP_REPLACE(
+                    UPPER(
+                        CONCAT(
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_CUSTKEY" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        )
+                        )
+                    ),
+                    '\n',
+                    ''
+                    ),
+                    '\t',
+                    ''
+                ),
+                '\v',
+                ''
+                ),
+                '\r',
+                ''
             ) AS STRING
-        ) AS "HK_ORDERS_H",
-        CAST(
-            SHA1(
-            NVL(CAST("ORDERS"."O_CUSTKEY" AS VARCHAR), 'null')
+            ),
+            '^^'
+        )
+        ),
+        '0000000000000000000000000000000000000000'
+    ) AS "HK_CUSTOMER_H",
+    IFNULL(
+        SHA1(
+        NULLIF(
+            CAST(
+            REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                    REGEXP_REPLACE(
+                    UPPER(
+                        CONCAT(
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_ORDERKEY" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        ),
+                        '||',
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_CUSTKEY" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        )
+                        )
+                    ),
+                    '\n',
+                    ''
+                    ),
+                    '\t',
+                    ''
+                ),
+                '\v',
+                ''
+                ),
+                '\r',
+                ''
             ) AS STRING
-        ) AS "HK_CUSTOMER_H",
-        CAST(
-            SHA1(
-            NVL(CAST("ORDERS"."O_ORDERSTATUS" AS VARCHAR), 'null') || '||' || NVL(CAST("ORDERS"."O_TOTALPRICE" AS VARCHAR), 'null') || '||' || NVL(CAST("ORDERS"."O_ORDERDATE" AS VARCHAR), 'null') || '||' || NVL(
-                CAST("ORDERS"."O_ORDERPRIORITY" AS VARCHAR),
-                'null'
-            ) || '||' || NVL(CAST("ORDERS"."O_CLERK" AS VARCHAR), 'null') || '||' || NVL(
-                CAST("ORDERS"."O_SHIPPRIORITY" AS VARCHAR),
-                'null'
-            ) || '||' || NVL(CAST("ORDERS"."O_COMMENT" AS VARCHAR), 'null')
+            ),
+            '^^||^^'
+        )
+        ),
+        '0000000000000000000000000000000000000000'
+    ) AS "HK_ORDERS_CUSTOMER_L",
+    IFNULL(
+        SHA1(
+        NULLIF(
+            CAST(
+            REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                REGEXP_REPLACE(
+                    REGEXP_REPLACE(
+                    UPPER(
+                        CONCAT(
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_ORDERSTATUS" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        ),
+                        '||',
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_TOTALPRICE" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        ),
+                        '||',
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_ORDERDATE" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        ),
+                        '||',
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_ORDERPRIORITY" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        ),
+                        '||',
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_CLERK" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        ),
+                        '||',
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_SHIPPRIORITY" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        ),
+                        '||',
+                        COALESCE(
+                            (
+                            CONCAT(
+                                '\"',
+                                REPLACE(
+                                REPLACE(
+                                    REPLACE(
+                                    TRIM(CAST("ORDERS"."O_COMMENT" AS STRING)),
+                                    '\\',
+                                    '\\\\'
+                                    ),
+                                    '"',
+                                    '\"'
+                                ),
+                                '^^',
+                                '--'
+                                ),
+                                '\"'
+                            )
+                            ),
+                            '^^'
+                        )
+                        )
+                    ),
+                    '\n',
+                    ''
+                    ),
+                    '\t',
+                    ''
+                ),
+                '\v',
+                ''
+                ),
+                '\r',
+                ''
             ) AS STRING
-        ) AS "HD_ORDERS_N_S",
-        CAST(
-            SHA1(
-            NVL(CAST("ORDERS"."O_ORDERKEY" AS VARCHAR), 'null') || '||' || NVL(CAST("ORDERS"."O_CUSTKEY" AS VARCHAR), 'null')
-            ) AS STRING
-        ) AS "HK_ORDERS_CUSTOMER_L"
-        FROM
-        "SNOWFLAKE_SAMPLE_DATA"."TPCH_SF1"."ORDERS" "ORDERS"
-        UNION ALL
-        SELECT
-        0 AS O_ORDERKEY,
-        0 AS O_CUSTKEY,
-        'u' AS O_ORDERSTATUS,
-        0 AS O_TOTALPRICE,
-        TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS') AS O_ORDERDATE,
-        '(unknown)' AS O_ORDERPRIORITY,
-        '(unknown)' AS O_CLERK,
-        0 AS O_SHIPPRIORITY,
-        '(unknown)' AS O_COMMENT,
-        TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS') AS LDTS,
-        '(unknown)' AS RSRC,
-        '00000000000000000000000000000000' as HK_ORDERS_H,
-        '00000000000000000000000000000000' as HK_CUSTOMER_H,
-        '00000000000000000000000000000000' as HD_ORDERS_N_S,
-        '00000000000000000000000000000000' as HK_ORDERS_CUSTOMER_L
-        UNION ALL
-        SELECT
-        -1 AS O_ORDERKEY,
-        -1 AS O_CUSTKEY,
-        'e' AS O_ORDERSTATUS,
-        -1 AS O_TOTALPRICE,
-        TO_TIMESTAMP('8888-12-31T23:59:59', 'YYYY-MM-DDTHH24:MI:SS') AS O_ORDERDATE,
-        '(error)' AS O_ORDERPRIORITY,
-        '(error)' AS O_CLERK,
-        -1 AS O_SHIPPRIORITY,
-        '(error)' AS O_COMMENT,
-        TO_TIMESTAMP('8888-12-31T23:59:59', 'YYYY-MM-DDTHH24:MI:SS') AS LDTS,
-        '(error)' AS RSRC,
-        'ffffffffffffffffffffffffffffffff' as HK_ORDERS_H,
-        'ffffffffffffffffffffffffffffffff' as HK_CUSTOMER_H,
-        'ffffffffffffffffffffffffffffffff' as HD_ORDERS_N_S,
-        'ffffffffffffffffffffffffffffffff' as HK_ORDERS_CUSTOMER_L
+            ),
+            '^^||^^||^^||^^||^^||^^||^^'
+        )
+        ),
+        '0000000000000000000000000000000000000000'
+    ) AS "HD_ORDERS_S"
+    FROM
+    "SNOWFLAKE_SAMPLE_DATA"."TPCH_SF1"."ORDERS" "ORDERS"
+    UNION ALL
+    SELECT
+    0 AS O_ORDERKEY,
+    0 AS O_CUSTKEY,
+    'u' AS O_ORDERSTATUS,
+    0 AS O_TOTALPRICE,
+    TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS') AS O_ORDERDATE,
+    '(unknown)' AS O_ORDERPRIORITY,
+    '(unknown)' AS O_CLERK,
+    0 AS O_SHIPPRIORITY,
+    '(unknown)' AS O_COMMENT,
+    TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS') AS LDTS,
+    '(unknown)' AS RSRC,
+    '0000000000000000000000000000000000000000' as HK_ORDERS_H,
+    '0000000000000000000000000000000000000000' as HK_CUSTOMER_H,
+    '0000000000000000000000000000000000000000' as HK_ORDERS_CUSTOMER_L,
+    '0000000000000000000000000000000000000000' as HD_ORDERS_S
+    UNION ALL
+    SELECT
+    -1 AS O_ORDERKEY,
+    -1 AS O_CUSTKEY,
+    'e' AS O_ORDERSTATUS,
+    -1 AS O_TOTALPRICE,
+    TO_TIMESTAMP('8888-12-31T23:59:59', 'YYYY-MM-DDTHH24:MI:SS') AS O_ORDERDATE,
+    '(error)' AS O_ORDERPRIORITY,
+    '(error)' AS O_CLERK,
+    -1 AS O_SHIPPRIORITY,
+    '(error)' AS O_COMMENT,
+    TO_TIMESTAMP('8888-12-31T23:59:59', 'YYYY-MM-DDTHH24:MI:SS') AS LDTS,
+    '(error)' AS RSRC,
+    'ffffffffffffffffffffffffffffffffffffffff' as HK_ORDERS_H,
+    'ffffffffffffffffffffffffffffffffffffffff' as HK_CUSTOMER_H,
+    'ffffffffffffffffffffffffffffffffffffffff' as HK_ORDERS_CUSTOMER_L,
+    'ffffffffffffffffffffffffffffffffffffffff' as HD_ORDERS_S

@@ -14,6 +14,7 @@ The documentation can be found by clicking the links in the sidebar on the right
 - Hubs, Links & Satellites 
 - Non-Historized Links & Satellites
 - Multi-Active Satellites
+- Record Tracking Satellites
 - PIT Tables
 - Snapshot Control
 

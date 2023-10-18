@@ -4,7 +4,7 @@
 ### "Hubs":Hubs
 ### Links
 #### "Standard Link":Standard-Link
-#### "Non-Hisorized Link":Non-Historized-Link
+#### "Non-Historized Link":Non-Historized-Link
 ### Satellites
 #### Standard Satellite
 ##### "Standard Satellite v0":Standard-Satellite-v0

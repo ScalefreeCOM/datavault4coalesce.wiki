@@ -14,6 +14,7 @@
 ##### "Multi-Active Satellite v1":Multi-active-Satellite-v1
 #### "Non-Historized Satellite":Non-Historized-Satellite
 #### "Record-Tracking Satellite":Record-Tracking-Satellite
+#### "Effectivity Satellite":Effectivity-Satellite
 ### Business Vault
 #### "PIT":PIT
 #### Snapshot Control

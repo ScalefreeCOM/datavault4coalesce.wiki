@@ -1,6 +1,7 @@
 This node was desgined to create a V0 satellite that hangs on a reference hub. On top of this V0 satellite, a V1 satellite should be created on top to then create a reference table. The V1 satellite will extend the V0 reference satellite by virtually creating a load end date timestamp. Each reference satellite will be loaded by one source only, and just like the reference hub, it won't contain any hash keys (except the Hash diff column). 
 
 To create a V0 referente satellite, right click on your Data Vault stage, go to Add Node and select "Reference Satellite V0" (yellow color):
+
 ![image](https://github.com/user-attachments/assets/2073922a-403e-489f-81ce-54f5b7b3a6fd)
 
 The reference satellite should contain the reference keys of the parent reference hub, the attributes from the reference data as well as the technical attributes, and a hash-diff column generated from the attributes: 

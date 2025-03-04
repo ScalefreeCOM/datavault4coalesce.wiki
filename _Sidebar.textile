@@ -18,6 +18,7 @@
 ### Reference Data
 #### "Reference Hub":Reference-Hub
 #### "Reference Satellite V0":Reference-sat-v0
+#### "Reference Satellite V1":Reference-sat-v1
 ### Business Vault
 #### "PIT":PIT
 #### Snapshot Control

@@ -37,5 +37,146 @@ After selecting the Snapshot-based historization method, a new config option wil
 
 Ready! Now you can create and run your Reference table.
 
+# Example SQL Generated code
+## Create Table
+```sql
+CREATE OR REPLACE VIEW "COALESCE_WORKSHOP"."CORE"."REF_TBL_w_Snapshot" (
+  "N_NATIONKEY",
+  "SDTS",
+  "LDTS" COMMENT 'The Load Date Timestamp (LDTS) describes when this data first arrived in the Data Warehouse.',
+  "N_NAME",
+  "N_REGIONKEY",
+  "N_COMMENT"
+) AS
+WITH
+  dates AS (
+    SELECT
+      SDTS,
+      IS_ACTIVE
+    FROM
+      (
+        SELECT
+          SDTS,
+          IS_ACTIVE
+        FROM
+          "COALESCE_WORKSHOP"."CORE"."SNAPSHOTV1_NODE"
+        WHERE
+          IS_ACTIVE
+      )
+  ),
+  records_to_insert AS (
+    SELECT
+      COALESCE(
+        "REF_HUB_NATION"."N_NATIONKEY",
+        '00000000000000000000000000000000'
+      ) AS "N_NATIONKEY",
+      "ld"."SDTS" AS "SDTS",
+      COALESCE(
+        "REF_SATV1_NATION"."LDTS",
+        TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS')
+      ) AS "LDTS",
+      "REF_SATV1_NATION"."N_NAME" AS "N_NAME",
+      "REF_SATV1_NATION"."N_REGIONKEY" AS "N_REGIONKEY",
+      "REF_SATV1_NATION"."N_COMMENT" AS "N_COMMENT"
+    FROM
+      "COALESCE_WORKSHOP"."CORE"."REF_HUB_NATION" "REF_HUB_NATION"
+      FULL OUTER JOIN dates "ld" ON 1 = 1
+      LEFT JOIN "COALESCE_WORKSHOP"."CORE"."REF_SATV1_NATION" "REF_SATV1_NATION" ON "ld"."SDTS" BETWEEN "REF_SATV1_NATION"."LDTS" AND "REF_SATV1_NATION"."LEDTS"
+      AND "REF_HUB_NATION"."N_NATIONKEY" = "REF_SATV1_NATION"."N_NATIONKEY"
+    WHERE
+      "REF_HUB_NATION"."LDTS" <= "ld"."SDTS"
+  )
+SELECT
+  *
+FROM
+  records_to_insert
+```
+## Run Script
+```sql
+INSERT INTO "COALESCE_WORKSHOP"."CORE"."REF_TBL_w_Snapshot"
 
+  
+
+  WITH 
+
+  dates AS (
+
+  
+
+    SELECT 
+          SDTS,
+          IS_ACTIVE
+        FROM (
+          SELECT 
+            SDTS,
+            IS_ACTIVE
+          FROM "COALESCE_WORKSHOP"."CORE"."SNAPSHOTV1_NODE"
+          WHERE IS_ACTIVE
+          )
+  ), 
+
+  records_to_insert AS (
+    SELECT
+
+    
+
+      
+
+          COALESCE("REF_HUB_NATION"."N_NATIONKEY", 
+     '00000000000000000000000000000000') AS "N_NATIONKEY", 
+
+    
+
+      "ld"."SDTS" AS "SDTS", 
+
+    
+
+      
+
+          COALESCE("REF_SATV1_NATION"."LDTS", TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS')) AS "LDTS", 
+
+    
+
+      
+
+          "REF_SATV1_NATION"."N_NAME" AS "N_NAME", 
+
+    
+
+      
+
+          "REF_SATV1_NATION"."N_REGIONKEY" AS "N_REGIONKEY", 
+
+    
+
+      
+
+          "REF_SATV1_NATION"."N_COMMENT" AS "N_COMMENT"
+
+    
+
+    FROM "COALESCE_WORKSHOP"."CORE"."REF_HUB_NATION" "REF_HUB_NATION"
+
+    FULL OUTER JOIN dates "ld" ON 1 = 1
+    
+    LEFT JOIN "COALESCE_WORKSHOP"."CORE"."REF_SATV1_NATION" "REF_SATV1_NATION"
+                ON "ld"."SDTS" BETWEEN "REF_SATV1_NATION"."LDTS" AND "REF_SATV1_NATION"."LEDTS"
+                      AND "REF_HUB_NATION"."N_NATIONKEY" = "REF_SATV1_NATION"."N_NATIONKEY"
+    
+    
+    
+    WHERE "REF_HUB_NATION"."LDTS" <= "ld"."SDTS"
+    
+
+  )
+
+
+  SELECT * FROM records_to_insert
+  WHERE "SDTS" > (
+          SELECT 
+              COALESCE(MAX("SDTS"),  TO_TIMESTAMP('0001-01-01T00:00:01', 'YYYY-MM-DDTHH24:MI:SS'))
+          FROM "COALESCE_WORKSHOP"."CORE"."REF_TBL_w_Snapshot"
+          WHERE "SDTS" != TO_TIMESTAMP('8888-12-31T23:59:59', 'YYYY-MM-DDTHH24:MI:SS')
+      )
+```
 

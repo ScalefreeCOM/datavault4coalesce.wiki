@@ -17,6 +17,9 @@
 #### "Effectivity Satellite":Effectivity-Satellite
 ### Reference Data
 #### "Reference Hub":Reference-Data
+#### "Reference Satellites"
+##### "Reference Satellite v0":Reference-Satellite-V0
+##### "Reference Satellite v1":Reference-Satellite-V1
 ### Business Vault
 #### "PIT":PIT
 #### Snapshot Control

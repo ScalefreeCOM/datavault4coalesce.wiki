@@ -1,6 +1,7 @@
 Reference Tables are created out of a Reference Hub and one or more satellites. Reference tables have different materialization and historization methods.
 
 For selecting the materialization of the reference table, go to Options in the config panel, and select the desired materialization:
+
 ![image](https://github.com/user-attachments/assets/961cd4cb-f4cc-441b-bb3c-69075ebdf512)
 
 There are 3 possible historization methods for the reference tables:

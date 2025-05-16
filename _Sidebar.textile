@@ -14,6 +14,13 @@
 ##### "Multi-Active Satellite v1":Multi-active-Satellite-v1
 #### "Non-Historized Satellite":Non-Historized-Satellite
 #### "Record-Tracking Satellite":Record-Tracking-Satellite
+#### "Effectivity Satellite":Effectivity-Satellite
+### Reference Data
+#### "Reference Hub":Reference-Data
+#### Reference Satellites
+##### "Reference Satellite v0":Reference-Satellite-V0
+##### "Reference Satellite v1":Reference-Satellite-V1
+#### "Reference Table":Reference-Table
 ### Business Vault
 #### "PIT":PIT
 #### Snapshot Control

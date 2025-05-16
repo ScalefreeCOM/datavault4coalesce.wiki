@@ -54,7 +54,7 @@ In this example we got a multi source Hub. The source tables are 'STG_CUSTOMER_W
 
 * On the left side you can choose between 'Nodes', 'Sub Graphs' and 'Jobs', choose 'Nodes'
   * Click on the '+' (plus) below 'CUSTOMER_WIKI_H' to add a second source
-  * Click on 'NEW_SOURCE' and rename it to 'STG_ORDERS_WIKI', in this case, as we add this table a second source
+  * Click on 'NEW_SOURCE' and rename it to 'STG_ORDERS_WIKI', in this case, as we add this table as a second source
   * Now expand the node type 'Datavault by Scalefree: Stage' and drag and drop the second source table 'STG_ORDERS_WIKI' to the right side 'Drop a table here to map to columns in the source below'
   * This will map the existing columns with matching names from the new source to the original source
   * The Business Key 'C_CUSTKEY' isn't mapped automatically, as the names differ between these two sources
@@ -83,7 +83,7 @@ In this example we got a multi source Hub. The source tables are 'STG_CUSTOMER_W
 
 ***
 
-<h2>Generated SQL Code of Example 2</h2>
+<h2>Generated SQL Code of Example 1</h2>
 <h3>Create script</h3>
 
 ```sql
